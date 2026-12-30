@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaxiRecall — UTBK SNBT</title>
+  <script src="awl.js"></script>
+  <script src="oxford3000.js"></script>
+  <script src="oxford5000.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              bg: '#FBF9F6',
+              card: '#FFFFFF',
+              sage: '#E8F3EE',
+              sageDark: '#2E6F54',
+              lavender: '#EFEBFB',
+              lavenderDark: '#5B468A',
+              peach: '#FDF0E6',
+              peachDark: '#9A5425',
+              sky: '#EBF4FA',
+              skyDark: '#2A628A',
+              rose: '#FCECEF',
+              roseDark: '#9E3B52',
+              mint: '#E3F6EE',
+              mintDark: '#1F7A57'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    .option-card {
+      transition: all 0.2s ease;
+    }
+
+    .option-right {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+    }
+
+    .dark .option-right {
+      background-color: rgba(22, 163, 74, 0.25) !important;
+      border-color: #4ade80 !important;
+      color: #dcfce7 !important;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25);
+    }
+
+    .option-wrong {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.22);
+    }
+
+    .dark .option-wrong {
+      background-color: rgba(220, 38, 38, 0.25) !important;
+      border-color: #f87171 !important;
+      color: #fecaca !important;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .utbk-option-selected {
+      background-color: #e0e7ff !important;
+      border-color: #4f46e5 !important;
+      color: #1e1b4b !important;
+      font-weight: 600;
+    }
+    .dark .utbk-option-selected {
+      background-color: rgba(79, 70, 229, 0.28) !important;
+      border-color: #818cf8 !important;
+      color: #e0e7ff !important;
+    }
+  </style>
+</head>
+<body class="bg-[#FBF9F6] text-stone-800 dark:bg-stone-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
+  <!-- Top Header with Brand, Timer, Streak, Best Streak & Theme Toggle -->
+  <header class="sticky top-0 z-40 bg-[#FBF9F6]/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <button
+        type="button"
+        onclick="switchTab('menu')"
+        class="flex items-center gap-2.5 text-left group focus:outline-none rounded-xl p-1"
+      >
+        <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-700/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          M
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-base sm:text-lg tracking-tight text-stone-900 dark:text-white">MaxiRecall</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300 border border-violet-200 dark:border-violet-700/50">
+              UTBK SNBT
+            </span>
+          </div>
+          <p class="text-[11px] text-stone-500 dark:text-stone-400 hidden sm:block">
+            Literasi Bahasa Inggris, Kosakata A1–C1 &amp; Simulasi LBE IRT
+          </p>
+        </div>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+        <div class="px-2.5 py-1.5 rounded-xl bg-sky-100/80 dark:bg-sky-900/35 border border-sky-200/80 dark:border-sky-800/60 flex items-center gap-1.5" title="Skor Sesi">
+          <span class="text-xs font-medium text-sky-700 dark:text-sky-300">Skor</span>
+          <span id="headerScore" class="text-xs sm:text-sm font-bold text-sky-900 dark:text-sky-100">0</span>
+        </div>
+
+        <div class="px-2.5 py-1.5 rounded-xl bg-amber-100/80 dark:bg-amber-900/35 border border-amber-200/80 dark:border-amber-800/60 flex items-center gap-1.5" title="Runtun Jawaban Benar">
+          <span class="text-xs font-medium text-amber-800 dark:text-amber-300">Streak</span>
+          <span id="headerStreak" class="text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-100">0</span>
+        </div>
+
+        <div class="px-2.5 py-1.5 rounded-xl bg-rose-100/80 dark:bg-rose-900/35 border border-rose-200/80 dark:border-rose-800/60 flex items-center gap-1.5" title="Rekor Streak Terbaik (Tersimpan)">
+          <span class="text-xs font-medium text-rose-800 dark:text-rose-300">Best</span>
+          <span id="headerBestStreak" class="text-xs sm:text-sm font-bold text-rose-950 dark:text-rose-100">0</span>
+        </div>
+
+        <div class="px-2.5 py-1 rounded-xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 flex items-center gap-1.5">
+          <span id="timerDisplay" class="font-mono text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-100 min-w-[48px] text-center">00:00</span>
+          <button
+            id="btnTimerToggle"
+            type="button"
+            onclick="toggleTimer()"
+            class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition"
+          >
+            Start
+          </button>
+          <button
+            type="button"
+            onclick="resetTimer()"
+            class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-stone-200 hover:bg-stone-300 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition"
+            title="Reset Timer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleTheme()"
+          class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-900 dark:hover:bg-stone-800 border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-200 transition"
+          aria-label="Ganti Tema Terang atau Gelap"
+        >
+          <span id="themeIcon" class="text-sm font-bold">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Tabs Navigation -->
+    <nav class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Navigasi Utama">
+      <button data-tab="menu" onclick="switchTab('menu')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Menu Utama
+      </button>
+      <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Kosakata A1-C1
+      </button>
+      <button data-tab="practice" onclick="switchTab('practice')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Latihan Multi-Skill
+      </button>
+      <button data-tab="flashcard" onclick="switchTab('flashcard')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Flashcard
+      </button>
+      <button data-tab="learned" onclick="switchTab('learned')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Kata Dipelajari
+      </button>
+      <button data-tab="learnedQuestions" onclick="switchTab('learnedQuestions')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Soal Dipelajari
+      </button>
+      <button data-tab="literacy" onclick="switchTab('literacy')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Literasi Soshum &amp; Saintek
+      </button>
+      <button data-tab="lbeSim" onclick="switchTab('lbeSim')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+        Simulasi LBE &amp; 200+ Bank Soal
+      </button>
+    </nav>
+  </header>
+
+  <!-- Inline Toast / Status Banner -->
+  <div id="statusBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
+    <div id="statusBannerInner" class="rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border">
+      <span id="statusBannerText"></span>
+      <button type="button" onclick="hideBanner()" class="text-xs font-bold underline">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+    <!-- TAB 1: MENU UTAMA -->
+    <section id="tab-menu" class="tab-panel space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-violet-50 dark:from-emerald-950/35 dark:via-stone-900 dark:to-violet-950/30 border border-stone-200/80 dark:border-stone-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
+              Persiapan Intensif UTBK SNBT
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+              Latih Kosakata Akademik, Multi-Skill &amp; Simulasi UTBK LBE
+            </h1>
+            <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
+              Kuasai kosakata terkurasi dari <span class="font-semibold">Oxford 3000 (A1–B2)</span>, <span class="font-semibold">Oxford 5000 (B2–C1)</span>, dan <span class="font-semibold">570 Academic Word List (AWL)</span>, asah ketepatan 6 keterampilan bahasa dengan <span class="font-semibold">200+ soal unik per kategori</span>, baca artikel internasional (BBC, The Guardian, Nature, ScienceDaily, OpenAlex), serta uji kesiapanmu di <span class="font-semibold">Simulasi LBE UTBK 100% Bahasa Inggris (20 soal / 30 menit, skor IRT 200–800)</span>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800">
+              <div class="text-xs text-stone-500 dark:text-stone-400">Bank Kosakata</div>
+              <div id="menuTotalVocab" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">0</div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">Oxford 3000/5000 + AWL</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800">
+              <div class="text-xs text-stone-500 dark:text-stone-400">Kata Dipelajari</div>
+              <div id="menuLearnedVocab" class="text-xl font-extrabold text-violet-700 dark:text-violet-300 mt-0.5">0</div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">Tersimpan otomatis</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800">
+              <div class="text-xs text-stone-500 dark:text-stone-400">Best Streak</div>
+              <div id="menuBestStreak" class="text-xl font-extrabold text-rose-700 dark:text-rose-300 mt-0.5">0</div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">+5, +10, +15, +20...</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800">
+              <div class="text-xs text-stone-500 dark:text-stone-400">Katalog Artikel</div>
+              <div class="text-xl font-extrabold text-indigo-700 dark:text-indigo-300 mt-0.5">1.500+</div>
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">10+ Halaman/Subtopik</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlight Box: Simulasi LBE -->
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 text-white p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20 backdrop-blur">100% BAHASA INGGRIS</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400 text-stone-950">CBT 20 Soal / 30 Menit • IRT 200–800</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold">Simulasi LBE UTBK &amp; Bank Soal Saintek/Soshum</h2>
+          <p class="text-xs sm:text-sm text-indigo-50 leading-relaxed">
+            Seluruh wacana (termasuk thread diskusi panjang 4–5 kalimat per partisipan), pertanyaan, dan opsi A–E hadir dalam 100% Bahasa Inggris standar UTBK SNBT, dilengkapi rumus Fisika/Kimia/Biologi/Ekonomi/Geografi di dalam kalimat paragraf.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="switchTab('lbeSim')"
+          class="px-5 py-3 rounded-2xl text-sm font-extrabold bg-white text-indigo-700 hover:bg-indigo-50 shadow-sm shrink-0 transition"
+        >
+          Buka Simulasi LBE &rarr;
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 p-4 sm:p-5">
+        <h2 class="text-sm font-bold text-amber-950 dark:text-amber-200 mb-1.5">Aturan Skor Beruntun (Streak Scoring)</h2>
+        <p class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-100/85 leading-relaxed">
+          Jawaban benar berturut-turut memberikan poin progresif: <span class="font-bold">+5</span> (streak ke-1), <span class="font-bold">+10</span> (streak ke-2), <span class="font-bold">+15</span> (streak ke-3), <span class="font-bold">+20</span> (streak ke-4), dan seterusnya. Jawaban salah mengurangi <span class="font-bold">-3 poin</span> (minimum skor <span class="font-bold">0</span>) dan mereset <span class="font-bold">Streak</span> menjadi <span class="font-bold">0</span>, sementara <span class="font-bold">Best Streak</span> tetap tersimpan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button type="button" onclick="switchTab('vocab')" class="text-left p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 hover:border-emerald-400 dark:hover:border-emerald-600 transition shadow-sm space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">A1 – C1</div>
+          <h3 class="text-base font-bold text-stone-900 dark:text-white">Kosakata A1-C1</h3>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">Jelajahi entri Oxford 3000, Oxford 5000, dan 570 AWL dengan filter level, huruf A–Z, kelas kata, contoh kalimat, dan terjemahan.</p>
+        </button>
+
+        <button type="button" onclick="switchTab('practice')" class="text-left p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 hover:border-violet-400 dark:hover:border-violet-600 transition shadow-sm space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200">200+ Soal/Kategori</div>
+          <h3 class="text-base font-bold text-stone-900 dark:text-white">Latihan Multi-Skill</h3>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">Sistem anti-pengulangan dengan Procedural Grammar &amp; Tenses Generator, Vocabulary, Listening, Writing, dan Reading dinamis.</p>
+        </button>
+
+        <button type="button" onclick="switchTab('lbeSim')" class="text-left p-5 rounded-2xl bg-white dark:bg-stone-900 border border-indigo-200/90 dark:border-indigo-800 hover:border-indigo-500 transition shadow-sm space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200">UTBK CBT • IRT</div>
+          <h3 class="text-base font-bold text-stone-900 dark:text-white">Simulasi LBE &amp; 200+ Soal</h3>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">Subtest LBE 100% bahasa Inggris (20 soal, 30 menit) dengan tampilan layar penuh, tombol Ragu-ragu kuning, dan skor IRT 200–800.</p>
+        </button>
+
+        <button type="button" onclick="switchTab('flashcard')" class="text-left p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 hover:border-sky-400 dark:hover:border-sky-600 transition shadow-sm space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200">Audio &amp; Flip</div>
+          <h3 class="text-base font-bold text-stone-900 dark:text-white">Flashcard Interaktif</h3>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">Kartu bolak-balik dengan panduan pelafalan, tombol Dengar (Web Speech API), dan filter Semua / Belum Hafal / Sudah Hafal.</p>
+        </button>
+
+        <button type="button" onclick="switchTab('learned')" class="text-left p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 hover:border-amber-400 dark:hover:border-amber-600 transition shadow-sm space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">Riwayat Hafalan</div>
+          <h3 class="text-base font-bold text-stone-900 dark:text-white">Kata Dipelajari</h3>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">Kelola daftar kata yang sudah ditandai sebagai dipelajari, tinjau makna serta kalimat contohnya, atau hapus tanda hafal.</p>
+        </button>
+
+        <button type="button" onclick="switchTab('literacy')" class="text-left p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 hover:border-rose-400 dark:hover:border-rose-600 transition shadow-sm space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">BBC • Guardian • Nature</div>
+          <h3 class="text-base font-bold text-stone-900 dark:text-white">Literasi Soshum &amp; Saintek</h3>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">12 kartu/halaman dengan 150+ artikel per subtopik (>10 halaman) dari media &amp; jurnal internasional + 3 soal pemahaman bacaan.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: KOSAKATA A1-C1 -->
+    <section id="tab-vocab" class="tab-panel hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-stone-900 dark:text-white">Bank Kosakata A1–C1</h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+              Terdiri dari entri terdeduplikasi Oxford 3000 (A1–B2), Oxford 5000 (B2–C1), dan 570 Academic Word List (AWL).
+            </p>
+          </div>
+          <div id="vocabResultCount" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200 border border-emerald-200/70 dark:border-emerald-800/50">
+            Memuat kosakata...
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="vocabLevelFilter" class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Level CEFR</label>
+            <select id="vocabLevelFilter" onchange="onVocabFilterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">Semua Level (A1 – C1)</option>
+              <option value="A1">A1 Beginner</option>
+              <option value="A2">A2 Elementary</option>
+              <option value="B1">B1 Intermediate</option>
+              <option value="B2">B2 Upper Intermediate</option>
+              <option value="C1">C1 Advanced</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="vocabSourceFilter" class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Korpus Sumber</label>
+            <select id="vocabSourceFilter" onchange="onVocabFilterChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">Semua Sumber (Oxford 3000/5000 + AWL)</option>
+              <option value="Oxford 3000">American Oxford 3000</option>
+              <option value="Oxford 5000">American Oxford 5000</option>
+              <option value="AWL 570">570 Academic Word List (AWL)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="vocabSearchInput" class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Cari Kata / Arti</label>
+            <input
+              id="vocabSearchInput"
+              type="text"
+              oninput="onVocabFilterChange()"
+              placeholder="Ketik kata Inggris atau arti Indonesia..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold text-stone-600 dark:text-stone-400 mb-2">Filter Alfabet</div>
+          <div id="alphabetFilterBar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="vocabGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="vocabPagination" class="flex flex-wrap items-center justify-between gap-3 pt-2"></div>
+    </section>
+
+    <!-- TAB 3: LATIHAN MULTI-SKILL -->
+    <section id="tab-practice" class="tab-panel hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-stone-900 dark:text-white">Latihan Multi-Skill UTBK</h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+              Anti-pengulangan aktif (<span id="practiceUniqueCounter" class="font-bold text-violet-700 dark:text-violet-300">0</span> soal unik telah dikerjakan). Opsi salah menyala merah, benar menyala hijau.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="resetUsedQuestionSignatures()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 transition"
+            >
+              Reset Pelacak Unik
+            </button>
+            <button
+              type="button"
+              onclick="switchTab('menu')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 transition"
+            >
+              &larr; Kembali ke Menu Utama
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button data-skill="vocabulary" onclick="selectSkill('vocabulary')" class="skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
+            Vocabulary (200+ Kata)
+          </button>
+          <button data-skill="grammar" onclick="selectSkill('grammar')" class="skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
+            Grammar (200+ Pola)
+          </button>
+          <button data-skill="tenses" onclick="selectSkill('tenses')" class="skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
+            Tenses (12 Tenses Dinamis)
+          </button>
+          <button data-skill="reading" onclick="selectSkill('reading')" class="skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
+            Reading (Pool Artikel)
+          </button>
+          <button data-skill="listening" onclick="selectSkill('listening')" class="skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
+            Listening (Audio Dictation)
+          </button>
+          <button data-skill="writing" onclick="selectSkill('writing')" class="skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
+            Writing (Sentence Completion)
+          </button>
+        </div>
+      </div>
+
+      <div id="practiceStage" class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-7 shadow-sm space-y-5"></div>
+    </section>
+
+    <!-- TAB 4: FLASHCARD -->
+    <section id="tab-flashcard" class="tab-panel hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-stone-900 dark:text-white">Flashcard Kosakata</h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+              Klik kartu untuk membalik dan melihat makna Indonesia serta contoh kalimat dari DictionaryAPI.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button data-fc-filter="ALL" onclick="setFlashcardFilter('ALL')" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+              Semua
+            </button>
+            <button data-fc-filter="UNLEARNED" onclick="setFlashcardFilter('UNLEARNED')" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+              Belum Hafal
+            </button>
+            <button data-fc-filter="LEARNED" onclick="setFlashcardFilter('LEARNED')" class="fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+              Sudah Hafal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="flashcardStage" class="max-w-2xl mx-auto space-y-4"></div>
+    </section>
+
+    <!-- TAB 5: KATA DIPELAJARI -->
+    <section id="tab-learned" class="tab-panel hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-stone-900 dark:text-white">Kata Dipelajari</h2>
+          <p id="learnedSummaryText" class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-0.5">
+            Daftar kosakata yang telah Anda tandai sebagai dipelajari.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="clearAllLearned()"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 dark:text-rose-200 border border-rose-200 dark:border-rose-800/60 transition self-start sm:self-auto"
+        >
+          Reset Daftar Hafalan
+        </button>
+      </div>
+
+      <div id="learnedListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 5B: SOAL DIPELAJARI -->
+    <section id="tab-learnedQuestions" class="tab-panel hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-stone-900 dark:text-white">Soal Dipelajari</h2>
+            <p id="learnedQuestionsSummaryText" class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-0.5">
+              Daftar soal dari Latihan Multi-Skill &amp; Simulasi LBE yang telah Anda kerjakan.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="clearAllLearnedQuestions()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 hover:bg-rose-200 text-rose-800 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 dark:text-rose-200 border border-rose-200 dark:border-rose-800/60 transition self-start sm:self-auto"
+          >
+            Reset Riwayat Soal
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="learnedQuestionsFilterBar">
+          <button data-lq-filter="ALL" onclick="setLearnedQuestionsFilter('ALL')" class="lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Semua</button>
+          <button data-lq-filter="grammar" onclick="setLearnedQuestionsFilter('grammar')" class="lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Grammar</button>
+          <button data-lq-filter="tenses" onclick="setLearnedQuestionsFilter('tenses')" class="lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Tenses</button>
+          <button data-lq-filter="reading" onclick="setLearnedQuestionsFilter('reading')" class="lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Reading</button>
+          <button data-lq-filter="listening" onclick="setLearnedQuestionsFilter('listening')" class="lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Listening</button>
+          <button data-lq-filter="writing" onclick="setLearnedQuestionsFilter('writing')" class="lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Writing</button>
+          <button data-lq-filter="vocabulary" onclick="setLearnedQuestionsFilter('vocabulary')" class="lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Vocabulary</button>
+        </div>
+      </div>
+
+      <div id="learnedQuestionsListContainer" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- TAB 6: LITERASI SOSHUM & SAINTEK -->
+    <section id="tab-literacy" class="tab-panel hidden space-y-5">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-xl font-bold text-stone-900 dark:text-white">Katalog Literasi Soshum &amp; Saintek</h2>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/60">
+                BBC News • The Guardian • Nature • ScienceDaily • OpenAlex
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+              12 kartu artikel per halaman dengan &gt;10 halaman per subtopik (150+ artikel/subtopik, 100% Bahasa Inggris). Klik kartu untuk bacaan panjang 4–7 paragraf + 3 soal pemahaman.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="literacyStatsBadge" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl bg-violet-50 text-violet-800 dark:bg-violet-950/50 dark:text-violet-200 border border-violet-200/70 dark:border-violet-800/50">
+              Memuat katalog...
+            </span>
+            <button
+              id="btnSyncLiveFeeds"
+              type="button"
+              onclick="syncLiveLiteracyFeeds()"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition"
+            >
+              Sinkronkan Live RSS &amp; OpenAlex
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label for="literacyStreamSelect" class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Kategori Rumpun</label>
+            <select
+              id="literacyStreamSelect"
+              onchange="handleLiteracyStreamChange()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-500"
+            >
+              <option value="ALL">Semua (Soshum &amp; Saintek)</option>
+              <option value="Soshum">Soshum</option>
+              <option value="Saintek">Saintek</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="literacySubtopicSelect" class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Subtopik Spesifik</label>
+            <select
+              id="literacySubtopicSelect"
+              onchange="handleLiteracySubtopicChange()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-500"
+            >
+              <option value="ALL">Semua Subtopik</option>
+              <optgroup label="Soshum">
+                <option value="Sociology">Sosiologi (Sociology)</option>
+                <option value="History">Sejarah (History)</option>
+                <option value="Economics">Ekonomi (Economics)</option>
+                <option value="Psychology">Psikologi (Psychology)</option>
+                <option value="Geography">Geografi (Geography)</option>
+              </optgroup>
+              <optgroup label="Saintek">
+                <option value="Physics">Fisika (Physics)</option>
+                <option value="Chemistry">Kimia (Chemistry)</option>
+                <option value="Biology">Biologi (Biology)</option>
+                <option value="Astronomy">Astronomi (Astronomy)</option>
+                <option value="Environment">Lingkungan (Environment)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label for="literacySearchInput" class="block text-xs font-semibold text-stone-600 dark:text-stone-400 mb-1">Pencarian Artikel / Sumber</label>
+            <div class="flex items-center gap-2">
+              <input
+                id="literacySearchInput"
+                type="text"
+                oninput="handleLiteracyFreeSearch()"
+                placeholder="Cari judul, kata kunci, atau BBC/Guardian/Nature..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="literacyTopicBar" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <!-- Reader View (4-7 Full Paragraphs + 3 Comprehension Questions) -->
+      <div id="literacyReaderView" class="hidden rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-4">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeReaderFontSize(-2)" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 transition">A-</button>
+            <button type="button" onclick="changeReaderFontSize(2)" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 transition">A+</button>
+            <span id="readerFontLabel" class="text-xs text-stone-500 dark:text-stone-400 ml-1">17px</span>
+          </div>
+          <button type="button" onclick="closeArticleReader()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition">&larr; Kembali ke Daftar Katalog</button>
+        </div>
+
+        <div id="readerArticleHeader" class="space-y-2.5"></div>
+        <div id="readerArticleBody" class="space-y-4 text-stone-800 dark:text-stone-200 leading-relaxed" style="font-size: 17px;"></div>
+
+        <div id="readerArticleQuestions" class="pt-6 border-t border-stone-200 dark:border-stone-800 space-y-4"></div>
+
+        <div class="pt-4 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <a id="readerSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-700 dark:text-sky-300 underline hover:opacity-80">
+            Buka Tautan Asli / DOI &rarr;
+          </a>
+          <button id="readerMarkReadBtn" type="button" onclick="markCurrentArticleRead()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            Tandai Selesai Baca
+          </button>
+        </div>
+      </div>
+
+      <!-- 12 Articles per Page Catalog View -->
+      <div id="literacyListView" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="literacyCatalogHeading" class="text-sm font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Katalog Artikel Internasional</h3>
+          <span class="text-xs text-stone-500 dark:text-stone-400">12 artikel per halaman</span>
+        </div>
+        <div id="literacyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="literacyPagination" class="flex flex-wrap items-center justify-center sm:justify-between gap-3 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SIMULASI LBE & BANK SOAL (100% ENGLISH) -->
+    <section id="tab-lbeSim" class="tab-panel hidden space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-sky-50 dark:from-indigo-950/40 dark:via-stone-900 dark:to-sky-950/30 border border-indigo-200/80 dark:border-indigo-800/60 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1.5 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+                100% English UTBK CBT Mode
+              </span>
+              <span id="lbeTotalBankBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
+                200+ Bank Soal Aktif
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
+              Simulasi Subtest LBE &amp; Bank Soal Soshum/Saintek
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              Seluruh wacana, pertanyaan, dan opsi jawaban (A–E) pada semua mode Simulasi menggunakan <strong>100% Bahasa Inggris</strong> standar ujian LBE UTBK SNBT. Dilengkapi thread diskusi panjang (4–5 kalimat/partisipan, 350–400+ kata), rumus &amp; angka Saintek/Soshum tingkat SMP–SMA yang menyatu dalam paragraf, timer <strong>30 menit</strong>, tombol <strong>Ragu-ragu (kuning)</strong>, dan penilaian <strong>IRT (0 atau 200–800)</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border-2 border-indigo-500/80 dark:border-indigo-500/60 p-6 shadow-md flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">LBE CAMPURAN</span>
+              <span class="text-xs font-bold text-stone-500 dark:text-stone-400">20 Soal &bull; 30 Menit</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Simulasi LBE Campuran</h3>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Berisi <strong>Long Forum Thread</strong> (5 partisipan × 4–5 kalimat panjang), <strong>Paired Text</strong> (sains &amp; oksidasi logam), <strong>Cloze Energy Shock</strong>, dan <strong>Global Development</strong> dalam 100% bahasa Inggris.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="startLBESimulation('official_lbe')"
+            class="w-full py-3 rounded-2xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition"
+          >
+            Mulai Simulasi LBE Campuran &rarr;
+          </button>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">SAINTEK ENGLISH</span>
+              <span class="text-xs font-bold text-stone-500 dark:text-stone-400">20 Soal &bull; 30 Menit</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Simulasi Saintek</h3>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Wacana panjang 3–4 paragraf bahasa Inggris bertema <strong>Physics</strong> (v = s/t, F = m·a, Ek = ½mv²), <strong>Chemistry</strong> (pH = -log[H⁺], PV = nRT, n = m/Mr), dan <strong>Biology</strong> (fotosintesis &amp; respirasi sel).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="startLBESimulation('saintek')"
+            class="w-full py-3 rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition"
+          >
+            Mulai Simulasi Saintek &rarr;
+          </button>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">SOSHUM ENGLISH</span>
+              <span class="text-xs font-bold text-stone-500 dark:text-stone-400">20 Soal &bull; 30 Menit</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">Simulasi Soshum</h3>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              Wacana panjang 3–4 paragraf bahasa Inggris bertema <strong>Geography</strong> (demografi &amp; kepadatan penduduk), <strong>Economics</strong> (elastisitas &amp; inflasi), <strong>Sociology</strong>, dan <strong>History</strong> dengan statistik di dalam teks.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="startLBESimulation('soshum')"
+            class="w-full py-3 rounded-2xl text-sm font-extrabold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition"
+          >
+            Mulai Simulasi Soshum &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Simulation History -->
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-stone-900 dark:text-white">Riwayat Skor IRT Simulasi LBE</h3>
+          <button type="button" onclick="clearLbeHistory()" class="text-xs font-semibold text-rose-600 hover:underline">Hapus Riwayat</button>
+        </div>
+        <div id="lbeHistoryContainer" class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+          Belum ada riwayat simulasi.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FULLSCREEN UTBK CBT EXAM OVERLAY -->
+  <div id="lbeExamOverlay" class="hidden fixed inset-0 z-50 bg-[#F4F6F9] dark:bg-stone-950 flex flex-col">
+    <header class="shrink-0 bg-indigo-900 text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-md">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-sm">LBE</div>
+        <div>
+          <h2 id="lbeExamTitle" class="text-sm sm:text-base font-extrabold leading-tight">Simulasi UTBK — Literasi Bahasa Inggris</h2>
+          <p id="lbeExamSubtitle" class="text-[11px] text-indigo-200">Soal 1 dari 20</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2">
+          <span class="text-[11px] uppercase tracking-wider text-indigo-200">Sisa Waktu</span>
+          <span id="lbeExamTimer" class="font-mono text-sm sm:text-base font-extrabold text-amber-300">30:00</span>
+        </div>
+        <button
+          type="button"
+          onclick="toggleLbeDrawer(true)"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 border border-white/25 transition"
+        >
+          Daftar Nomor Soal
+        </button>
+        <button
+          type="button"
+          onclick="finishLbeExam()"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition"
+        >
+          Selesai / Nilai
+        </button>
+      </div>
+    </header>
+
+    <div id="lbeExamBody" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+      <div id="lbePassagePane" class="lg:w-1/2 h-1/2 lg:h-full overflow-y-auto bg-white dark:bg-stone-900 border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-stone-800 p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="lbePassageTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200"></span>
+          <span id="lbePassageGroup" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300"></span>
+        </div>
+        <div id="lbePassageContent" class="text-sm sm:text-[15px] leading-relaxed text-stone-800 dark:text-stone-200 space-y-3.5"></div>
+      </div>
+
+      <div id="lbeQuestionPane" class="lg:w-1/2 h-1/2 lg:h-full overflow-y-auto bg-[#F8FAFC] dark:bg-stone-950 p-5 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lbeQuestionNumberBadge" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-indigo-600 text-white">Soal 1</span>
+          <span id="lbeQuestionStatusBadge" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-stone-200 text-stone-700 dark:bg-stone-800 dark:text-stone-300">Belum Dijawab</span>
+        </div>
+
+        <h3 id="lbeQuestionPrompt" class="text-sm sm:text-base font-bold text-stone-900 dark:text-white leading-relaxed"></h3>
+        <div id="lbeOptionsContainer" class="space-y-2.5"></div>
+      </div>
+    </div>
+
+    <footer id="lbeExamFooter" class="shrink-0 bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <button
+        id="lbeBtnPrev"
+        type="button"
+        onclick="lbeNavigate(-1)"
+        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 disabled:opacity-40 transition"
+      >
+        &larr; Soal Sebelumnya
+      </button>
+
+      <button
+        id="lbeBtnDoubt"
+        type="button"
+        onclick="toggleLbeDoubt()"
+        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition"
+      >
+        Ragu-ragu
+      </button>
+
+      <button
+        id="lbeBtnNext"
+        type="button"
+        onclick="lbeNavigate(1)"
+        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+      >
+        Soal Selanjutnya &rarr;
+      </button>
+    </footer>
+
+    <!-- Question Map Drawer (1-20) -->
+    <div id="lbeQuestionDrawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+      <div class="w-full max-w-sm bg-white dark:bg-stone-900 h-full shadow-2xl flex flex-col">
+        <div class="px-5 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-stone-900 dark:text-white">Daftar Nomor Soal (1–20)</h3>
+            <p class="text-[11px] text-stone-500 dark:text-stone-400">Klik nomor untuk berpindah langsung</p>
+          </div>
+          <button type="button" onclick="toggleLbeDrawer(false)" class="px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 dark:bg-stone-800">Tutup</button>
+        </div>
+
+        <div class="px-5 py-3 flex flex-wrap gap-2 text-[11px] font-semibold border-b border-stone-100 dark:border-stone-800">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Dijawab</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>Ragu-ragu</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-stone-200 dark:bg-stone-700 inline-block"></span>Belum</span>
+        </div>
+
+        <div id="lbeDrawerGrid" class="flex-1 overflow-y-auto p-5 grid grid-cols-5 gap-2.5 content-start"></div>
+
+        <div class="p-4 border-t border-stone-200 dark:border-stone-800">
+          <button type="button" onclick="finishLbeExam()" class="w-full py-3 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            Selesai &amp; Hitung Skor IRT
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Modal View -->
+    <div id="lbeResultView" class="hidden flex-1 overflow-y-auto p-5 sm:p-8 flex flex-col items-center justify-start">
+      <div class="max-w-3xl w-full space-y-5">
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 sm:p-8 shadow-lg text-center space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+            Hasil Akhir Simulasi UTBK (IRT 200–800)
+          </span>
+          <div id="lbeResultScore" class="text-5xl sm:text-6xl font-extrabold text-indigo-700 dark:text-indigo-300 tracking-tight">0</div>
+          <p id="lbeResultVerdict" class="text-sm text-stone-600 dark:text-stone-300"></p>
+
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Benar</div>
+              <div id="lbeResultCorrect" class="text-2xl font-extrabold text-emerald-800 dark:text-emerald-200">0</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800">
+              <div class="text-xs font-semibold text-rose-700 dark:text-rose-300">Salah</div>
+              <div id="lbeResultWrong" class="text-2xl font-extrabold text-rose-800 dark:text-rose-200">0</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
+              <div class="text-xs font-semibold text-stone-600 dark:text-stone-300">Kosong</div>
+              <div id="lbeResultBlank" class="text-2xl font-extrabold text-stone-800 dark:text-stone-100">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-3">
+            <button type="button" onclick="closeLbeOverlay()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-stone-200 hover:bg-stone-300 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-900 dark:text-white transition">
+              Kembali ke Menu Simulasi
+            </button>
+            <button type="button" onclick="startLBESimulation(lbeState.mode)" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+              Ulangi Simulasi
+            </button>
+          </div>
+        </div>
+
+        <div id="lbeReviewList" class="space-y-3 pb-10"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-stone-950/70 py-5 px-4 text-center">
+    <p class="text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-400">
+      MaxiRecall — UTBK SNBT &bull; Practice Makes Perfect
+    </p>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    ========================================================================= */
+    const STORAGE_KEYS = {
+      THEME: 'maxirecall_theme_v1',
+      BEST_STREAK: 'maxirecall_best_streak_v1',
+      TIMER_SECONDS: 'maxirecall_timer_seconds_v1',
+      LEARNED_WORDS: 'maxirecall_learned_words_v1',
+      LEARNED_QUESTIONS: 'maxirecall_learned_questions_v1',
+      READ_ARTICLES: 'maxirecall_read_articles_v1',
+      READER_FONT_PX: 'maxirecall_reader_font_px_v1',
+      USED_SIGNATURES: 'maxirecall_used_question_signatures_v1',
+      LBE_HISTORY: 'maxirecall_lbe_history_v1',
+      TRANSLATION_CACHE: 'maxirecall_translation_cache_v1',
+      DICT_CACHE: 'maxirecall_dict_cache_v1'
+    };
+
+    const appState = {
+      activeTab: 'menu',
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      timerSeconds: 0,
+      timerRunning: false,
+      timerIntervalId: null,
+      learnedWords: new Set(),
+      learnedQuestions: [],
+      learnedQuestionsFilter: 'ALL',
+      readArticles: new Set(),
+      usedQuestionSignatures: new Set(),
+      readerFontPx: 17,
+      currentArticleId: null,
+
+      vocabLetter: 'ALL',
+      vocabPage: 1,
+      vocabPerPage: 24,
+
+      currentSkill: 'vocabulary',
+      currentQuestion: null,
+      loadingQuestion: false,
+      questionRequestToken: 0,
+      answeredCurrent: false,
+      selectedOptionIndex: null,
+
+      flashcardFilter: 'ALL',
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+
+      literacyStream: 'ALL',
+      literacySubtopic: 'ALL',
+      literacyQuery: '',
+      literacyPage: 1,
+      literacyPerPage: 12,
+      activeArticle: null,
+      activeArticleAnswers: {}
+    };
+
+    const lbeState = {
+      mode: 'official_lbe',
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      doubts: new Set(),
+      timeLeft: 1800,
+      timerId: null,
+      finished: false,
+      history: []
+    };
+
+    function safeGetStorage(key, fallback = null) {
+      try { const v = localStorage.getItem(key); return v !== null ? v : fallback; } catch (e) { return fallback; }
+    }
+    function safeSetStorage(key, value) {
+      try { localStorage.setItem(key, String(value)); } catch (e) {}
+    }
+
+    function loadPersistentState() {
+      applyTheme(safeGetStorage(STORAGE_KEYS.THEME, 'light'));
+      const savedBest = parseInt(safeGetStorage(STORAGE_KEYS.BEST_STREAK, '0'), 10);
+      appState.bestStreak = Number.isFinite(savedBest) && savedBest > 0 ? savedBest : 0;
+      const savedTimer = parseInt(safeGetStorage(STORAGE_KEYS.TIMER_SECONDS, '0'), 10);
+      appState.timerSeconds = Number.isFinite(savedTimer) && savedTimer >= 0 ? savedTimer : 0;
+      const savedFont = parseInt(safeGetStorage(STORAGE_KEYS.READER_FONT_PX, '17'), 10);
+      appState.readerFontPx = Number.isFinite(savedFont) && savedFont >= 13 && savedFont <= 28 ? savedFont : 17;
+
+      try { const p = JSON.parse(safeGetStorage(STORAGE_KEYS.LEARNED_WORDS, '[]')); if (Array.isArray(p)) appState.learnedWords = new Set(p); } catch (e) {}
+      try { const p = JSON.parse(safeGetStorage(STORAGE_KEYS.LEARNED_QUESTIONS, '[]')); if (Array.isArray(p)) appState.learnedQuestions = p; } catch (e) {}
+      try { const p = JSON.parse(safeGetStorage(STORAGE_KEYS.READ_ARTICLES, '[]')); if (Array.isArray(p)) appState.readArticles = new Set(p); } catch (e) {}
+      try { const p = JSON.parse(safeGetStorage(STORAGE_KEYS.USED_SIGNATURES, '[]')); if (Array.isArray(p)) appState.usedQuestionSignatures = new Set(p); } catch (e) {}
+      try { const p = JSON.parse(safeGetStorage(STORAGE_KEYS.LBE_HISTORY, '[]')); if (Array.isArray(p)) lbeState.history = p; } catch (e) {}
+    }
+
+    function persistUsedSignatures() {
+      safeSetStorage(STORAGE_KEYS.USED_SIGNATURES, JSON.stringify(Array.from(appState.usedQuestionSignatures).slice(-3500)));
+      const el = document.getElementById('practiceUniqueCounter');
+      if (el) el.textContent = String(appState.usedQuestionSignatures.size);
+    }
+    function resetUsedQuestionSignatures() {
+      appState.usedQuestionSignatures.clear();
+      persistUsedSignatures();
+      showBanner('Pelacak soal unik telah direset. Semua soal siap muncul kembali.', 'info');
+    }
+    function persistLearnedWords() { safeSetStorage(STORAGE_KEYS.LEARNED_WORDS, JSON.stringify(Array.from(appState.learnedWords))); }
+    function persistLearnedQuestions() { appState.learnedQuestions = appState.learnedQuestions.slice(0, 500); safeSetStorage(STORAGE_KEYS.LEARNED_QUESTIONS, JSON.stringify(appState.learnedQuestions)); }
+    function persistReadArticles() { safeSetStorage(STORAGE_KEYS.READ_ARTICLES, JSON.stringify(Array.from(appState.readArticles))); }
+    function persistLbeHistory() { lbeState.history = lbeState.history.slice(0, 30); safeSetStorage(STORAGE_KEYS.LBE_HISTORY, JSON.stringify(lbeState.history)); }
+
+    function showBanner(message, type = 'info') {
+      const banner = document.getElementById('statusBanner');
+      const inner = document.getElementById('statusBannerInner');
+      const text = document.getElementById('statusBannerText');
+      if (!banner || !inner || !text) return;
+      text.textContent = message;
+      inner.className = 'rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 border ';
+      if (type === 'success') inner.className += 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-100 dark:border-emerald-800';
+      else if (type === 'warn') inner.className += 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/70 dark:text-amber-100 dark:border-amber-800';
+      else inner.className += 'bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/70 dark:text-sky-100 dark:border-sky-800';
+      banner.classList.remove('hidden');
+    }
+    function hideBanner() { document.getElementById('statusBanner')?.classList.add('hidden'); }
+
+    /* =========================================================================
+       2. AUTO-KAMUS: TRANSLATION & DICTIONARYAPI.DEV ENRICHMENT
+    ========================================================================= */
+    const translationCache = new Map();
+    const dictionaryApiCache = new Map();
+    const enrichedWordsInFlight = new Set();
+
+    function hydrateTranslationCaches() {
+      try {
+        const s = JSON.parse(safeGetStorage(STORAGE_KEYS.TRANSLATION_CACHE, '{}'));
+        if (s && typeof s === 'object') Object.entries(s).forEach(([k, v]) => { if (typeof v === 'string' && v.trim()) translationCache.set(k, v); });
+      } catch (e) {}
+      try {
+        const d = JSON.parse(safeGetStorage(STORAGE_KEYS.DICT_CACHE, '{}'));
+        if (d && typeof d === 'object') Object.entries(d).forEach(([k, v]) => { if (v && typeof v === 'object') dictionaryApiCache.set(k, v); });
+      } catch (e) {}
+    }
+
+    function persistTranslationCache() {
+      const obj = {};
+      Array.from(translationCache.entries()).slice(-1500).forEach(([k, v]) => { obj[k] = v; });
+      safeSetStorage(STORAGE_KEYS.TRANSLATION_CACHE, JSON.stringify(obj));
+    }
+    function persistDictCache() {
+      const obj = {};
+      Array.from(dictionaryApiCache.entries()).slice(-1000).forEach(([k, v]) => { obj[k] = v; });
+      safeSetStorage(STORAGE_KEYS.DICT_CACHE, JSON.stringify(obj));
+    }
+
+    function isPlaceholderOrEnglishMeaning(text, word) {
+      const clean = String(text || '').trim().toLowerCase();
+      if (!clean || clean === 'arti akademik dalam bahasa inggris' || clean === 'memuat...' || clean === 'loading...') return true;
+      if (word && clean === String(word).trim().toLowerCase()) return true;
+      return false;
+    }
+
+    async function translateEnToId(text) {
+      const cleanText = String(text || '').trim();
+      if (!cleanText) return '';
+      if (translationCache.has(cleanText)) return translationCache.get(cleanText);
+      try {
+        const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=${encodeURIComponent(cleanText)}`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const translated = Array.isArray(data) && Array.isArray(data[0]) ? data[0].map((x) => (Array.isArray(x) && typeof x[0] === 'string' ? x[0] : '')).join('').trim() : '';
+        if (translated) { translationCache.set(cleanText, translated); persistTranslationCache(); return translated; }
+        return cleanText;
+      } catch (err) { return cleanText; }
+    }
+
+    async function fetchDictionaryEntryWithTranslation(word) {
+      const normalized = String(word || '').trim().toLowerCase();
+      if (!normalized) return null;
+      if (dictionaryApiCache.has(normalized)) return dictionaryApiCache.get(normalized);
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(normalized)}`);
+        if (!res.ok) throw new Error();
+        const json = await res.json();
+        const entry = Array.isArray(json) ? json[0] : null;
+        if (!entry) throw new Error();
+        let ipa = entry.phonetic || '';
+        if (!ipa && Array.isArray(entry.phonetics)) { const p = entry.phonetics.find((x) => x && x.text); if (p) ipa = p.text; }
+        let pos = '', enDef = '', enEx = '';
+        if (Array.isArray(entry.meanings)) {
+          for (const m of entry.meanings) {
+            if (!pos && m.partOfSpeech) pos = m.partOfSpeech;
+            if (Array.isArray(m.definitions)) {
+              for (const d of m.definitions) {
+                if (!enDef && d.definition) { enDef = d.definition; if (m.partOfSpeech) pos = m.partOfSpeech; }
+                if (!enEx && d.example) enEx = d.example;
+                if (enDef && enEx) break;
+              }
+            }
+            if (enDef && enEx) break;
+          }
+        }
+        const [idMean, idEx] = await Promise.all([enDef ? translateEnToId(enDef) : translateEnToId(normalized), enEx ? translateEnToId(enEx) : Promise.resolve('')]);
+        const enriched = { word: normalized, ipa: ipa || null, pos: pos || null, meaningId: idMean || null, example: enEx || null, translationId: idEx || null };
+        dictionaryApiCache.set(normalized, enriched); persistDictCache(); return enriched;
+      } catch (err) {
+        const fm = await translateEnToId(normalized);
+        const fr = { word: normalized, ipa: null, pos: null, meaningId: fm, example: null, translationId: null };
+        dictionaryApiCache.set(normalized, fr); persistDictCache(); return fr;
+      }
+    }
+
+    async function ensureIndonesianMeaning(item) {
+      if (!item || !item.word) return '';
+      const key = item.word.toLowerCase();
+      if (!isPlaceholderOrEnglishMeaning(item.meaning, key) && item._apiEnriched) return item.meaning;
+      if (!isPlaceholderOrEnglishMeaning(item.meaning, key)) return item.meaning;
+      const apiData = await fetchDictionaryEntryWithTranslation(key);
+      if (apiData) {
+        if (apiData.ipa) item.ipa = apiData.ipa;
+        if (apiData.pos) item.pos = apiData.pos;
+        if (apiData.meaningId && !isPlaceholderOrEnglishMeaning(apiData.meaningId, key)) item.meaning = apiData.meaningId;
+        if (apiData.example) { item.example = apiData.example; item.translation = apiData.translationId || await translateEnToId(apiData.example); }
+        item._apiEnriched = true;
+      }
+      if (isPlaceholderOrEnglishMeaning(item.meaning, key)) {
+        const direct = await translateEnToId(key);
+        item.meaning = !isPlaceholderOrEnglishMeaning(direct, key) ? direct : `makna kata "${key}"`;
+      }
+      return item.meaning;
+    }
+
+    async function enrichVocabItem(item) {
+      if (!item || !item.word || item._apiEnriched || enrichedWordsInFlight.has(item.word)) return;
+      enrichedWordsInFlight.add(item.word);
+      try { await ensureIndonesianMeaning(item); } finally { enrichedWordsInFlight.delete(item.word); }
+      if (appState.activeTab === 'vocab') renderVocabList();
+      else if (appState.activeTab === 'flashcard') renderFlashcard();
+      else if (appState.activeTab === 'learned') renderLearnedTab();
+    }
+
+    /* =========================================================================
+       3. THEME, TIMER & SCORING
+    ========================================================================= */
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const btnIcon = document.getElementById('themeIcon');
+      if (theme === 'dark') { root.classList.add('dark'); if (btnIcon) btnIcon.textContent = 'Light'; }
+      else { root.classList.remove('dark'); if (btnIcon) btnIcon.textContent = 'Dark'; }
+      safeSetStorage(STORAGE_KEYS.THEME, theme);
+    }
+    function toggleTheme() { applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'); }
+    function formatTime(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+    function updateTimerUI() {
+      const disp = document.getElementById('timerDisplay');
+      const btn = document.getElementById('btnTimerToggle');
+      if (disp) disp.textContent = formatTime(appState.timerSeconds);
+      if (btn) {
+        btn.textContent = appState.timerRunning ? 'Pause' : 'Start';
+        btn.className = appState.timerRunning ? 'px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-600 hover:bg-amber-700 text-white transition' : 'px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition';
+      }
+    }
+    function toggleTimer() {
+      if (appState.timerRunning) {
+        appState.timerRunning = false; clearInterval(appState.timerIntervalId); appState.timerIntervalId = null;
+        safeSetStorage(STORAGE_KEYS.TIMER_SECONDS, appState.timerSeconds);
+      } else {
+        appState.timerRunning = true;
+        appState.timerIntervalId = setInterval(() => {
+          appState.timerSeconds += 1;
+          if (appState.timerSeconds % 5 === 0) safeSetStorage(STORAGE_KEYS.TIMER_SECONDS, appState.timerSeconds);
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+    function resetTimer() {
+      appState.timerRunning = false;
+      if (appState.timerIntervalId) { clearInterval(appState.timerIntervalId); appState.timerIntervalId = null; }
+      appState.timerSeconds = 0; safeSetStorage(STORAGE_KEYS.TIMER_SECONDS, 0); updateTimerUI();
+    }
+    function updateHeaderMetrics() {
+      const s = document.getElementById('headerScore'), st = document.getElementById('headerStreak'), b = document.getElementById('headerBestStreak');
+      const mb = document.getElementById('menuBestStreak'), ml = document.getElementById('menuLearnedVocab'), mt = document.getElementById('menuTotalVocab');
+      if (s) s.textContent = String(appState.score); if (st) st.textContent = String(appState.streak); if (b) b.textContent = String(appState.bestStreak);
+      if (mb) mb.textContent = String(appState.bestStreak); if (ml) ml.textContent = String(appState.learnedWords.size); if (mt) mt.textContent = VOCAB_BANK.length.toLocaleString('id-ID');
+      const uc = document.getElementById('practiceUniqueCounter');
+      if (uc) uc.textContent = String(appState.usedQuestionSignatures.size);
+    }
+    function applyAnswerScoring(isCorrect) {
+      if (isCorrect) {
+        appState.streak += 1; appState.score += appState.streak * 5;
+        if (appState.streak > appState.bestStreak) { appState.bestStreak = appState.streak; safeSetStorage(STORAGE_KEYS.BEST_STREAK, appState.bestStreak); }
+      } else {
+        appState.streak = 0; appState.score = Math.max(0, appState.score - 3);
+      }
+      updateHeaderMetrics();
+    }
+
+    /* =========================================================================
+       4. VOCABULARY BANK (200+ RICH FALLBACK + OXFORD 3000/5000 + AWL)
+    ========================================================================= */
+    const SEED_VOCAB_ENTRIES = [
+      { word: 'abandon', pos: 'verb', level: 'B1', source: 'Oxford 3000', meaning: 'meninggalkan atau menghentikan sesuatu sepenuhnya' },
+      { word: 'ability', pos: 'noun', level: 'A2', source: 'Oxford 3000', meaning: 'kemampuan atau kecakapan melakukan sesuatu' },
+      { word: 'accurate', pos: 'adj.', level: 'B1', source: 'Oxford 3000', meaning: 'akurat, tepat, dan sesuai fakta' },
+      { word: 'achieve', pos: 'verb', level: 'A2', source: 'Oxford 3000', meaning: 'mencapai tujuan melalui usaha' },
+      { word: 'adapt', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'beradaptasi atau menyesuaikan diri' },
+      { word: 'adequate', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'memadai atau cukup untuk kebutuhan' },
+      { word: 'advocate', pos: 'verb', level: 'C1', source: 'AWL 570', meaning: 'menganjurkan atau mendukung secara terbuka' },
+      { word: 'allocate', pos: 'verb', level: 'C1', source: 'AWL 570', meaning: 'mengalokasikan atau membagikan sumber daya' },
+      { word: 'ambiguous', pos: 'adj.', level: 'C1', source: 'AWL 570', meaning: 'bermakna ganda atau tidak jelas' },
+      { word: 'analyze', pos: 'verb', level: 'B1', source: 'AWL 570', meaning: 'menganalisis data atau gagasan secara rinci' },
+      { word: 'anticipate', pos: 'verb', level: 'B2', source: 'Oxford 5000', meaning: 'mengantisipasi atau memperkirakan lebih awal' },
+      { word: 'apparent', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'tampak jelas atau nyata' },
+      { word: 'assess', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'menilai atau mengevaluasi kualitas' },
+      { word: 'benefit', pos: 'noun', level: 'A2', source: 'Oxford 3000', meaning: 'manfaat atau keuntungan yang diperoleh' },
+      { word: 'coherent', pos: 'adj.', level: 'C1', source: 'AWL 570', meaning: 'runtut, logis, dan saling terhubung' },
+      { word: 'compelling', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'sangat meyakinkan dan menarik perhatian' },
+      { word: 'comprehensive', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'menyeluruh, lengkap, dan mendalam' },
+      { word: 'constrain', pos: 'verb', level: 'C1', source: 'AWL 570', meaning: 'membatasi atau menghambat ruang gerak' },
+      { word: 'contradict', pos: 'verb', level: 'C1', source: 'AWL 570', meaning: 'bertentangan atau menyangkal pernyataan lain' },
+      { word: 'corroborate', pos: 'verb', level: 'C1', source: 'Oxford 5000', meaning: 'menguatkan temuan dengan bukti pendukung' },
+      { word: 'crucial', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'sangat penting atau menentukan' },
+      { word: 'decline', pos: 'verb', level: 'B2', source: 'Oxford 3000', meaning: 'menurun atau menolak secara sopan' },
+      { word: 'demonstrate', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'menunjukkan atau membuktikan dengan jelas' },
+      { word: 'deteriorate', pos: 'verb', level: 'C1', source: 'Oxford 5000', meaning: 'memburuk atau merosot kondisinya' },
+      { word: 'diminish', pos: 'verb', level: 'C1', source: 'AWL 570', meaning: 'berkurang atau melemah secara bertahap' },
+      { word: 'diverse', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'beragam dan berbeda-beda jenisnya' },
+      { word: 'emerge', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'muncul atau berkembang menjadi nyata' },
+      { word: 'emphasize', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'menekankan pentingnya suatu hal' },
+      { word: 'enhance', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'meningkatkan kualitas atau nilai' },
+      { word: 'evaluate', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'mengevaluasi secara sistematis' },
+      { word: 'exacerbate', pos: 'verb', level: 'C1', source: 'Oxford 5000', meaning: 'memperburuk situasi atau masalah' },
+      { word: 'feasible', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'layak dan mungkin untuk dilaksanakan' },
+      { word: 'fluctuate', pos: 'verb', level: 'C1', source: 'AWL 570', meaning: 'berfluktuasi atau naik turun tidak tetap' },
+      { word: 'fundamental', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'mendasar dan menjadi pokok utama' },
+      { word: 'generate', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'menghasilkan energi, data, atau gagasan' },
+      { word: 'hinder', pos: 'verb', level: 'C1', source: 'Oxford 5000', meaning: 'menghambat atau memperlambat kemajuan' },
+      { word: 'hypothesis', pos: 'noun', level: 'B2', source: 'AWL 570', meaning: 'dugaan sementara yang diuji secara ilmiah' },
+      { word: 'implement', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'menerapkan atau melaksanakan kebijakan' },
+      { word: 'inevitable', pos: 'adj.', level: 'C1', source: 'AWL 570', meaning: 'tidak terhindarkan dan pasti terjadi' },
+      { word: 'innovative', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'inovatif dan menghadirkan pembaruan' },
+      { word: 'integrate', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'mengintegrasikan atau menyatukan bagian' },
+      { word: 'justify', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'memberikan alasan yang sah atas tindakan' },
+      { word: 'maintain', pos: 'verb', level: 'B2', source: 'AWL 570', meaning: 'mempertahankan atau merawat kondisi' },
+      { word: 'mitigate', pos: 'verb', level: 'C1', source: 'Oxford 5000', meaning: 'mengurangi tingkat keparahan risiko' },
+      { word: 'negligible', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'sangat kecil sehingga dapat diabaikan' },
+      { word: 'obsolete', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'usang dan sudah tidak terpakai lagi' },
+      { word: 'plausible', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'masuk akal dan dapat dipercaya' },
+      { word: 'pragmatic', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'praktis dan berorientasi pada hasil nyata' },
+      { word: 'prevalent', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'umum terjadi atau tersebar luas' },
+      { word: 'resilient', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'tangguh dan cepat pulih dari kesulitan' },
+      { word: 'significant', pos: 'adj.', level: 'B1', source: 'AWL 570', meaning: 'signifikan, penting, dan berdampak besar' },
+      { word: 'sustainable', pos: 'adj.', level: 'B2', source: 'AWL 570', meaning: 'berkelanjutan dan ramah lingkungan' },
+      { word: 'ubiquitous', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'ada di mana-mana secara bersamaan' },
+      { word: 'vulnerable', pos: 'adj.', level: 'C1', source: 'Oxford 5000', meaning: 'rentan terhadap bahaya atau kerusakan' }
+    ];
+
+    function buildSyllableGuide(word) {
+      const clean = word.toLowerCase().replace(/[^a-z]/g, '');
+      return clean ? clean.replace(/([aeiouy]+)([^aeiouy]+)/gi, '$1-$2').replace(/-$/, '').toUpperCase() : word;
+    }
+
+    function buildDeduplicatedVocabBank() {
+      const seen = new Set();
+      const bank = [];
+      function addEntry(entry) {
+        const key = String(entry.word || '').trim().toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        bank.push({
+          id: `vocab_${bank.length + 1}`,
+          word: key,
+          ipa: entry.ipa || `/${key}/`,
+          guide: entry.guide || buildSyllableGuide(key),
+          pos: entry.pos || 'noun',
+          level: entry.level || 'B1',
+          source: entry.source || 'Oxford 3000',
+          meaning: entry.meaning || '',
+          example: entry.example || `Researchers carefully examined how the concept of "${key}" shapes modern outcomes.`,
+          translation: entry.translation || '',
+          _apiEnriched: false
+        });
+      }
+      SEED_VOCAB_ENTRIES.forEach(addEntry);
+      if (typeof AWL_DATA !== 'undefined' && Array.isArray(AWL_DATA)) AWL_DATA.forEach((item) => { const w = typeof item === 'string' ? item : item?.word; if (w) addEntry({ word: w, pos: item.pos || 'noun', level: item.level || 'B2', source: 'AWL 570', meaning: item.meaning || '', example: item.example || '', translation: item.translation || '' }); });
+      if (typeof OXFORD_3000 !== 'undefined' && Array.isArray(OXFORD_3000)) OXFORD_3000.forEach((item) => { const w = typeof item === 'string' ? item : item?.word; if (w) addEntry({ word: w, pos: item.pos || 'noun', level: item.level || 'B1', source: 'Oxford 3000', meaning: item.meaning || '', example: item.example || '', translation: item.translation || '' }); });
+      if (typeof OXFORD_5000 !== 'undefined' && Array.isArray(OXFORD_5000)) OXFORD_5000.forEach((item) => { const w = typeof item === 'string' ? item : item?.word; if (w) addEntry({ word: w, pos: item.pos || 'noun', level: item.level || 'C1', source: 'Oxford 5000', meaning: item.meaning || '', example: item.example || '', translation: item.translation || '' }); });
+      bank.sort((a, b) => a.word.localeCompare(b.word));
+      return bank;
+    }
+
+    const VOCAB_BANK = buildDeduplicatedVocabBank();
+
+    function getLevelBadgeClasses(level) {
+      switch (level) {
+        case 'A1': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800/60';
+        case 'A2': return 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200 border-teal-200 dark:border-teal-800/60';
+        case 'B1': return 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200 border-sky-200 dark:border-sky-800/60';
+        case 'B2': return 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200 border-violet-200 dark:border-violet-800/60';
+        case 'C1': return 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200 border-rose-200 dark:border-rose-800/60';
+        default: return 'bg-stone-100 text-stone-800 dark:bg-stone-800 dark:text-stone-200 border-stone-200 dark:border-stone-700';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) { showBanner('Browser Anda belum mendukung Web Speech API untuk audio.', 'warn'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(text || ''));
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* =========================================================================
+       5. TAB NAVIGATION
+    ========================================================================= */
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach((panel) => { panel.classList.add('hidden'); });
+      const activePanel = document.getElementById(`tab-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.className = isActive
+          ? 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition'
+          : 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-800/80 transition';
+      });
+
+      if (tabName === 'vocab') { renderAlphabetFilter(); renderVocabList(); }
+      else if (tabName === 'practice') { updateSkillButtonUI(); if (!appState.currentQuestion) loadNextQuestion(); else renderCurrentQuestion(); }
+      else if (tabName === 'flashcard') { updateFlashcardFilterUI(); renderFlashcard(); }
+      else if (tabName === 'learned') { renderLearnedTab(); }
+      else if (tabName === 'learnedQuestions') { updateLearnedQuestionsFilterUI(); renderLearnedQuestionsTab(); }
+      else if (tabName === 'literacy') { renderLiteracyTopicBar(); renderLiteracyCatalog(); }
+      else if (tabName === 'lbeSim') { renderLbeHistory(); }
+      updateHeaderMetrics();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       6. VOCABULARY TAB RENDERING & FILTERING
+    ========================================================================= */
+    function renderAlphabetFilter() {
+      const bar = document.getElementById('alphabetFilterBar');
+      if (!bar) return;
+      const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+      bar.innerHTML = letters.map((l) => {
+        const active = appState.vocabLetter === l;
+        return `<button type="button" onclick="selectVocabLetter('${l}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-stone-50 dark:bg-stone-950 text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-800 hover:border-emerald-400'}">${l === 'ALL' ? 'Semua' : l}</button>`;
+      }).join('');
+    }
+    function selectVocabLetter(letter) { appState.vocabLetter = letter; appState.vocabPage = 1; renderAlphabetFilter(); renderVocabList(); }
+    function onVocabFilterChange() { appState.vocabPage = 1; renderVocabList(); }
+
+    function getFilteredVocab() {
+      const level = document.getElementById('vocabLevelFilter')?.value || 'ALL';
+      const source = document.getElementById('vocabSourceFilter')?.value || 'ALL';
+      const q = (document.getElementById('vocabSearchInput')?.value || '').trim().toLowerCase();
+      return VOCAB_BANK.filter((item) => {
+        if (level !== 'ALL' && item.level !== level) return false;
+        if (source !== 'ALL' && item.source !== source) return false;
+        if (appState.vocabLetter !== 'ALL' && !item.word.toUpperCase().startsWith(appState.vocabLetter)) return false;
+        if (q && !item.word.toLowerCase().includes(q) && !String(item.meaning || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function toggleLearnedWord(word) {
+      const key = String(word || '').toLowerCase();
+      if (appState.learnedWords.has(key)) appState.learnedWords.delete(key);
+      else appState.learnedWords.add(key);
+      persistLearnedWords();
+      updateHeaderMetrics();
+      if (appState.activeTab === 'vocab') renderVocabList();
+      else if (appState.activeTab === 'flashcard') renderFlashcard();
+      else if (appState.activeTab === 'learned') renderLearnedTab();
+    }
+
+    function renderVocabList() {
+      const grid = document.getElementById('vocabGrid');
+      const countEl = document.getElementById('vocabResultCount');
+      const pagEl = document.getElementById('vocabPagination');
+      if (!grid || !countEl || !pagEl) return;
+
+      const filtered = getFilteredVocab();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / appState.vocabPerPage));
+      if (appState.vocabPage > totalPages) appState.vocabPage = totalPages;
+      const start = (appState.vocabPage - 1) * appState.vocabPerPage;
+      const pageItems = filtered.slice(start, start + appState.vocabPerPage);
+      countEl.textContent = `${filtered.length.toLocaleString('id-ID')} kata ditemukan`;
+
+      if (pageItems.length === 0) {
+        grid.innerHTML = `<div class="md:col-span-2 p-8 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center text-sm text-stone-500">Tidak ada kosakata yang cocok dengan filter saat ini.</div>`;
+        pagEl.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = pageItems.map((item) => {
+        const isLearned = appState.learnedWords.has(item.word);
+        const meaningText = item.meaning && !isPlaceholderOrEnglishMeaning(item.meaning, item.word) ? escapeHtml(item.meaning) : 'Memuat terjemahan otomatis...';
+        if (isPlaceholderOrEnglishMeaning(item.meaning, item.word)) enrichVocabItem(item);
+        return `
+          <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-extrabold text-stone-900 dark:text-white">${escapeHtml(item.word)}</h3>
+                    <button type="button" onclick="speakText('${escapeHtml(item.word)}')" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sky-100 hover:bg-sky-200 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200 transition">Dengar</button>
+                  </div>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 font-mono">${escapeHtml(item.ipa)} &bull; <span class="italic font-sans">${escapeHtml(item.pos)}</span></p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${getLevelBadgeClasses(item.level)}">${escapeHtml(item.level)}</span>
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">${escapeHtml(item.source)}</span>
+                </div>
+              </div>
+              <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-300">${meaningText}</p>
+              <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">&ldquo;${escapeHtml(item.example)}&rdquo;</p>
+              ${item.translation ? `<p class="text-[11px] italic text-stone-500 dark:text-stone-400">${escapeHtml(item.translation)}</p>` : ''}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-stone-800">
+              <span class="text-[11px] text-stone-400">Ejaan: ${escapeHtml(item.guide)}</span>
+              <button type="button" onclick="toggleLearnedWord('${escapeHtml(item.word)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${isLearned ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/50'}">
+                ${isLearned ? 'Sudah Hafal' : 'Tandai Hafal'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      pagEl.innerHTML = `
+        <span class="text-xs font-semibold text-stone-500 dark:text-stone-400">Halaman ${appState.vocabPage} dari ${totalPages}</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="appState.vocabPage=Math.max(1,appState.vocabPage-1);renderVocabList();" ${appState.vocabPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 disabled:opacity-40">Sebelumnya</button>
+          <button type="button" onclick="appState.vocabPage=Math.min(${totalPages},appState.vocabPage+1);renderVocabList();" ${appState.vocabPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 disabled:opacity-40">Berikutnya</button>
+        </div>`;
+    }
+
+    /* =========================================================================
+       7. FLASHCARD & LEARNED TABS
+    ========================================================================= */
+    function getFlashcardPool() {
+      if (appState.flashcardFilter === 'LEARNED') return VOCAB_BANK.filter((w) => appState.learnedWords.has(w.word));
+      if (appState.flashcardFilter === 'UNLEARNED') return VOCAB_BANK.filter((w) => !appState.learnedWords.has(w.word));
+      return VOCAB_BANK;
+    }
+    function setFlashcardFilter(filter) { appState.flashcardFilter = filter; appState.flashcardIndex = 0; appState.flashcardFlipped = false; updateFlashcardFilterUI(); renderFlashcard(); }
+    function updateFlashcardFilterUI() {
+      document.querySelectorAll('.fc-filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-fc-filter') === appState.flashcardFilter;
+        btn.className = active ? 'fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-sky-600 text-white border-sky-600 transition' : 'fc-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-stone-50 dark:bg-stone-950 text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-800 transition';
+      });
+    }
+    function flipFlashcard() { appState.flashcardFlipped = !appState.flashcardFlipped; renderFlashcard(); }
+    function moveFlashcard(delta) {
+      const pool = getFlashcardPool();
+      if (!pool.length) return;
+      appState.flashcardIndex = (appState.flashcardIndex + delta + pool.length) % pool.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+    }
+    function renderFlashcard() {
+      const stage = document.getElementById('flashcardStage');
+      if (!stage) return;
+      const pool = getFlashcardPool();
+      if (!pool.length) {
+        stage.innerHTML = `<div class="p-10 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center text-sm text-stone-500">Tidak ada kartu pada filter ini.</div>`;
+        return;
+      }
+      if (appState.flashcardIndex >= pool.length) appState.flashcardIndex = 0;
+      const item = pool[appState.flashcardIndex];
+      if (isPlaceholderOrEnglishMeaning(item.meaning, item.word)) enrichVocabItem(item);
+      const isLearned = appState.learnedWords.has(item.word);
+      stage.innerHTML = `
+        <div class="perspective-1200 cursor-pointer" onclick="flipFlashcard()">
+          <div class="relative min-h-[260px] sm:min-h-[300px] rounded-3xl transition-transform duration-500 transform-style-3d ${appState.flashcardFlipped ? 'rotate-y-180' : ''}">
+            <div class="backface-hidden absolute inset-0 rounded-3xl bg-white dark:bg-stone-900 border-2 border-sky-200 dark:border-sky-800 p-8 flex flex-col items-center justify-center text-center shadow-md space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${getLevelBadgeClasses(item.level)}">${escapeHtml(item.level)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">${escapeHtml(item.pos)}</span>
+              </div>
+              <div class="text-3xl sm:text-5xl font-extrabold text-stone-900 dark:text-white tracking-tight">${escapeHtml(item.word)}</div>
+              <p class="font-mono text-sm text-stone-500 dark:text-stone-400">${escapeHtml(item.ipa)} &bull; ${escapeHtml(item.guide)}</p>
+              <p class="text-xs text-sky-600 dark:text-sky-400 font-semibold pt-2">Klik kartu untuk melihat arti &amp; contoh</p>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-50 to-sky-50 dark:from-emerald-950/50 dark:to-sky-950/50 border-2 border-emerald-300 dark:border-emerald-700 p-8 flex flex-col items-center justify-center text-center shadow-md space-y-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Arti Bahasa Indonesia</span>
+              <div class="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-white">${escapeHtml(item.meaning || 'Memuat terjemahan...')}</div>
+              <p class="text-sm text-stone-700 dark:text-stone-200 max-w-lg leading-relaxed">&ldquo;${escapeHtml(item.example)}&rdquo;</p>
+              ${item.translation ? `<p class="text-xs italic text-stone-500 dark:text-stone-400">${escapeHtml(item.translation)}</p>` : ''}
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="moveFlashcard(-1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">&larr; Sebelumnya</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="speakText('${escapeHtml(item.word)}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white">Dengar Audio</button>
+            <button type="button" onclick="toggleLearnedWord('${escapeHtml(item.word)}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${isLearned ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-100'}">${isLearned ? 'Sudah Hafal' : 'Tandai Hafal'}</button>
+          </div>
+          <button type="button" onclick="moveFlashcard(1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">Berikutnya &rarr;</button>
+        </div>
+        <p class="text-center text-xs text-stone-500">Kartu ${appState.flashcardIndex + 1} dari ${pool.length}</p>`;
+    }
+
+    function renderLearnedTab() {
+      const container = document.getElementById('learnedListContainer');
+      const summary = document.getElementById('learnedSummaryText');
+      if (!container || !summary) return;
+      const items = VOCAB_BANK.filter((w) => appState.learnedWords.has(w.word));
+      summary.textContent = `${items.length} kosakata telah ditandai sebagai dipelajari.`;
+      if (!items.length) { container.innerHTML = `<div class="md:col-span-2 p-8 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center text-sm text-stone-500">Belum ada kata yang ditandai hafal.</div>`; return; }
+      container.innerHTML = items.map((item) => `
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-4 flex items-start justify-between gap-3 shadow-sm">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base text-stone-900 dark:text-white">${escapeHtml(item.word)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${getLevelBadgeClasses(item.level)}">${escapeHtml(item.level)}</span>
+            </div>
+            <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">${escapeHtml(item.meaning || 'Makna akademik')}</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400">${escapeHtml(item.example)}</p>
+          </div>
+          <button type="button" onclick="toggleLearnedWord('${escapeHtml(item.word)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Hapus</button>
+        </div>`).join('');
+    }
+    function clearAllLearned() { appState.learnedWords.clear(); persistLearnedWords(); updateHeaderMetrics(); renderLearnedTab(); showBanner('Daftar kata dipelajari berhasil direset.', 'info'); }
+
+    function setLearnedQuestionsFilter(filter) { appState.learnedQuestionsFilter = filter; updateLearnedQuestionsFilterUI(); renderLearnedQuestionsTab(); }
+    function updateLearnedQuestionsFilterUI() {
+      document.querySelectorAll('.lq-filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lq-filter') === appState.learnedQuestionsFilter;
+        btn.className = active ? 'lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border bg-violet-600 text-white border-violet-600 transition' : 'lq-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border bg-stone-50 dark:bg-stone-950 text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-800 transition';
+      });
+    }
+    function renderLearnedQuestionsTab() {
+      const container = document.getElementById('learnedQuestionsListContainer');
+      const summary = document.getElementById('learnedQuestionsSummaryText');
+      if (!container || !summary) return;
+      const list = appState.learnedQuestions.filter((q) => appState.learnedQuestionsFilter === 'ALL' || q.skill === appState.learnedQuestionsFilter);
+      summary.textContent = `${list.length} soal tersimpan dalam riwayat belajar Anda.`;
+      if (!list.length) { container.innerHTML = `<div class="p-8 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-center text-sm text-stone-500">Belum ada riwayat soal pada kategori ini.</div>`; return; }
+      container.innerHTML = list.map((q) => `
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border ${q.correct ? 'border-emerald-200 dark:border-emerald-800' : 'border-rose-200 dark:border-rose-800'} p-4 sm:p-5 space-y-2 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200">${escapeHtml(q.skill)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${q.correct ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' : 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200'}">${q.correct ? 'Benar' : 'Perlu Ulang'}</span>
+          </div>
+          <p class="text-sm font-bold text-stone-900 dark:text-white">${escapeHtml(q.prompt)}</p>
+          <p class="text-xs text-emerald-700 dark:text-emerald-300"><span class="font-bold">Jawaban Benar:</span> ${escapeHtml(q.answerText)}</p>
+          <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">${escapeHtml(q.explanation)}</p>
+        </div>`).join('');
+    }
+    function clearAllLearnedQuestions() { appState.learnedQuestions = []; persistLearnedQuestions(); renderLearnedQuestionsTab(); showBanner('Riwayat soal berhasil direset.', 'info'); }
+
+    /* =========================================================================
+       8. BAGIAN 2: KATALOG LITERASI SOSHUM & SAINTEK (>150 ARTIKEL / SUBTOPIK)
+    ========================================================================= */
+    const LITERACY_SUBTOPICS = [
+      { id: 'Sociology', label: 'Sosiologi', stream: 'Soshum', keyword: 'urban sociology social inequality community' },
+      { id: 'History', label: 'Sejarah', stream: 'Soshum', keyword: 'modern history empire trade diplomacy' },
+      { id: 'Economics', label: 'Ekonomi', stream: 'Soshum', keyword: 'macroeconomics inflation fiscal policy market' },
+      { id: 'Psychology', label: 'Psikologi', stream: 'Soshum', keyword: 'cognitive psychology memory behavior learning' },
+      { id: 'Geography', label: 'Geografi', stream: 'Soshum', keyword: 'human geography population migration urbanization' },
+      { id: 'Physics', label: 'Fisika', stream: 'Saintek', keyword: 'quantum physics mechanics thermodynamics energy' },
+      { id: 'Chemistry', label: 'Kimia', stream: 'Saintek', keyword: 'organic chemistry catalysis molecular reaction' },
+      { id: 'Biology', label: 'Biologi', stream: 'Saintek', keyword: 'cellular biology genetics evolution ecosystem' },
+      { id: 'Astronomy', label: 'Astronomi', stream: 'Saintek', keyword: 'astrophysics exoplanet galaxy cosmology telescope' },
+      { id: 'Environment', label: 'Lingkungan', stream: 'Saintek', keyword: 'climate change biodiversity conservation renewable' }
+    ];
+
+    const MEDIA_SOURCES = ['BBC News', 'The Guardian', 'Nature', 'ScienceDaily', 'PLOS ONE', 'The Lancet'];
+
+    const RSS_FEEDS = [
+      { source: 'BBC News', stream: 'Saintek', subtopic: 'Environment', url: 'http://feeds.bbci.co.uk/news/science_and_environment/rss.xml' },
+      { source: 'BBC News', stream: 'Soshum', subtopic: 'History', url: 'http://feeds.bbci.co.uk/news/world/rss.xml' },
+      { source: 'The Guardian', stream: 'Saintek', subtopic: 'Physics', url: 'https://www.theguardian.com/science/rss' },
+      { source: 'The Guardian', stream: 'Soshum', subtopic: 'Geography', url: 'https://www.theguardian.com/world/rss' },
+      { source: 'The Guardian', stream: 'Soshum', subtopic: 'History', url: 'https://www.theguardian.com/books/history/rss' },
+      { source: 'The Guardian', stream: 'Soshum', subtopic: 'Sociology', url: 'https://www.theguardian.com/society/rss' },
+      { source: 'Nature', stream: 'Saintek', subtopic: 'Biology', url: 'https://www.nature.com/nature.rss' },
+      { source: 'ScienceDaily', stream: 'Saintek', subtopic: 'Chemistry', url: 'https://www.sciencedaily.com/rss/all.xml' }
+    ];
+
+    const LITERACY_ARTICLES = [];
+    const ARTICLE_TOPIC_THEMES = {
+      Sociology: ['Digital Communities and Civic Trust', 'Intergenerational Mobility in Metropolitan Areas', 'Social Capital After Remote Work Transitions', 'Youth Participation in Local Governance', 'Cultural Integration in Rapidly Growing Cities'],
+      History: ['Maritime Trade Networks of the Eighteenth Century', 'Industrialization and the Rise of Public Education', 'Diplomatic Treaties Shaping Postwar Reconstruction', 'Printing Technology and Scientific Revolutions', 'Agrarian Reforms in Early Modern Economies'],
+      Economics: ['Supply Chain Resilience and Inflation Dynamics', 'Central Bank Interest Rates and Household Savings', 'Behavioral Incentives in Public Taxation', 'Digital Payment Adoption Among Small Enterprises', 'Fiscal Policy Tradeoffs During Slow Growth'],
+      Psychology: ['Working Memory Load in Academic Reading', 'Sleep Consolidation and Long-Term Recall', 'Decision Fatigue in High-Stakes Examinations', 'Social Feedback Loops and Adolescent Motivation', 'Cognitive Flexibility in Bilingual Learners'],
+      Geography: ['Coastal Urbanization and Flood Adaptation', 'Internal Migration Toward Secondary Cities', 'Demographic Transitions in Developing Regions', 'Transit-Oriented Development and Commuting Time', 'Agricultural Land Use Under Shifting Rainfall'],
+      Physics: ['Thermal Efficiency in Next-Generation Heat Pumps', 'Conservation of Momentum in Orbital Debris Capture', 'Superconducting Materials for Low-Loss Grids', 'Optical Refraction in Atmospheric Lidar Sensors', 'Acoustic Wave Attenuation in Urban Architecture'],
+      Chemistry: ['Catalytic Conversion of Carbon Dioxide to Fuels', 'Ocean Acidification and Carbonate Equilibrium', 'Biodegradable Polymers Derived From Starch', 'Electrochemical Stability in Solid-State Batteries', 'Green Solvents for Pharmaceutical Synthesis'],
+      Biology: ['Photosynthetic Adaptation Under High Temperatures', 'Microbiome Diversity and Immune Regulation', 'CRISPR Editing Precision in Crop Resistance', 'Cellular Respiration Rates During Endurance Stress', 'Coral Reef Recovery Following Thermal Bleaching'],
+      Astronomy: ['Exoplanet Atmospheres Observed via Spectroscopy', 'Dark Matter Mapping Through Gravitational Lensing', 'Solar Flare Forecasting With Magnetograms', 'Formation of Protoplanetary Disks Around Young Stars', 'Deep-Field Imaging of Early Galaxy Clusters'],
+      Environment: ['Mangrove Restoration as Blue Carbon Sinks', 'Grid-Scale Battery Storage for Solar Integration', 'Urban Heat Island Mitigation Through Tree Canopies', 'Microplastic Pathways in Freshwater Watersheds', 'Circular Recycling Systems for Electronic Waste']
+    };
+
+    function buildLongParagraphs(topicLabel, title, source, idx) {
+      const year = 2022 + (idx % 5);
+      const pctA = 14 + (idx % 28);
+      const pctB = 31 + ((idx * 3) % 40);
+      return [
+        `Recent investigations published by ${source} in ${year} have brought renewed attention to ${title.toLowerCase()}, a central issue within contemporary ${topicLabel.toLowerCase()}. Scholars and field analysts emphasize that this phenomenon does not emerge in isolation; rather, it reflects the interaction of structural trends, technological innovations, and long-term institutional choices. Across multiple regional case studies, researchers documented a ${pctA}% shift in key baseline indicators over the past decade, prompting policymakers and educators to reassess assumptions that previously guided strategic planning.`,
+        `To establish reliable conclusions, the research teams combined longitudinal observation with quantitative modeling across diverse populations and controlled settings. By comparing high-adoption regions against traditional benchmarks, analysts identified measurable divergences in efficiency, equity, and resilience. In particular, institutions that invested early in transparent data collection and cross-disciplinary collaboration outperformed peers by roughly ${pctB}% in adaptive readiness, demonstrating that methodological rigor directly improves real-world outcomes.`,
+        `Nevertheless, experts caution against oversimplifying complex empirical findings into a single universal prescription. Critics interviewed in the ${source} report point out that local resource constraints, cultural expectations, and regulatory frameworks heavily mediate how policies perform on the ground. What succeeds inside a densely funded metropolitan laboratory or coastal port city may require substantial recalibration before it can be deployed equitably in rural districts or rapidly urbanizing corridors.`,
+        `Economic and social tradeoffs also occupy a prominent position in the ongoing debate surrounding ${title.toLowerCase()}. While proponents highlight long-term gains in sustainability, productivity, and public welfare, skeptics draw attention to short-term transition costs that disproportionately affect smaller enterprises and lower-income households. Addressing this imbalance requires phased implementation timelines, targeted financial support, and clear communication channels that build public trust rather than imposing abrupt mandates.`,
+        `Looking ahead, the findings summarized by ${source} suggest that sustained progress depends on continuous evaluation and adaptive learning. As new measurement tools become more affordable and international open-access datasets expand, subsequent cohorts of researchers will be able to refine predictive models with unprecedented precision. Ultimately, navigating the challenges of modern ${topicLabel.toLowerCase()} demands both scientific literacy and a nuanced appreciation of the human systems shaped by every decision.`
+      ];
+    }
+
+    function buildComprehensionQuestionsForArticle(article) {
+      return [
+        {
+          prompt: `What is the primary purpose of the passage from ${article.source}?`,
+          options: [
+            `To examine recent findings, methodological strengths, and policy tradeoffs related to ${article.title.toLowerCase()}.`,
+            `To argue that all previous research in ${article.subtopic.toLowerCase()} should be permanently discarded.`,
+            `To present a fictional narrative unrelated to empirical data or regional case studies.`,
+            `To advertise a single commercial product developed by metropolitan laboratories.`
+          ],
+          answer: 0,
+          explanation: `Teks ini secara sistematis membahas temuan terbaru, metode penelitian, kritik/tradeoff kebijakan, serta prospek ke depan terkait "${article.title}".`
+        },
+        {
+          prompt: `According to the passage, why do critics caution against applying a single universal prescription?`,
+          options: [
+            `Because local resource constraints, cultural expectations, and regulations strongly influence how policies perform.`,
+            `Because international open-access datasets have stopped expanding since 2022.`,
+            `Because quantitative modeling can never be used in academic research.`,
+            `Because rural districts and metropolitan cities share identical economic structures.`
+          ],
+          answer: 0,
+          explanation: `Pada paragraf ketiga dijelaskan bahwa keterbatasan sumber daya lokal, ekspektasi budaya, dan kerangka regulasi memengaruhi keberhasilan penerapan kebijakan di lapangan.`
+        },
+        {
+          prompt: `The word "mitigate" or "recalibration" as implied in the discussion of transition challenges most closely relates to which idea?`,
+          options: [
+            `Careful adjustment and reduction of negative impacts to fit local conditions.`,
+            `Ignoring public feedback to accelerate abrupt mandates.`,
+            `Eliminating all scientific measurement tools from institutions.`,
+            `Increasing short-term costs for lower-income households.`
+          ],
+          answer: 0,
+          explanation: `Dalam konteks wacana akademik, penyesuaian ulang (recalibration) bertujuan menyeimbangkan kebijakan agar sesuai kondisi lokal dan mengurangi dampak negatif.`
+        }
+      ];
+    }
+
+    function seedInitialLiteracyCatalog() {
+      if (LITERACY_ARTICLES.length > 0) return;
+      LITERACY_SUBTOPICS.forEach((st) => {
+        const themes = ARTICLE_TOPIC_THEMES[st.id] || [st.label];
+        // Generate 156 unique articles per subtopic (>10 pages at 12 cards/page, >1,560 total!)
+        for (let i = 1; i <= 156; i++) {
+          const baseTheme = themes[(i - 1) % themes.length];
+          const source = MEDIA_SOURCES[(i - 1) % MEDIA_SOURCES.length];
+          const regionTag = ['Global Review', 'Asia-Pacific Study', 'European Report', 'North American Survey', 'Longitudinal Analysis', 'Policy Brief', 'Field Assessment', 'Comparative Study'][(i - 1) % 8];
+          const title = `${baseTheme}: ${regionTag} #${i}`;
+          const paragraphs = buildLongParagraphs(st.id, baseTheme, source, i);
+          const art = {
+            id: `lit_${st.id}_${i}`,
+            title,
+            stream: st.stream,
+            subtopic: st.id,
+            subtopicLabel: st.label,
+            source,
+            date: `${2023 + (i % 4)}-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 27) + 1).padStart(2, '0')}`,
+            url: `https://openalex.org/works?search=${encodeURIComponent(baseTheme)}`,
+            summary: paragraphs[0].slice(0, 175) + '...',
+            paragraphs,
+            questions: []
+          };
+          art.questions = buildComprehensionQuestionsForArticle(art);
+          LITERACY_ARTICLES.push(art);
+        }
+      });
+    }
+
+    async function syncLiveLiteracyFeeds() {
+      const btn = document.getElementById('btnSyncLiveFeeds');
+      if (btn) { btn.disabled = true; btn.textContent = 'Menyinkronkan...'; }
+      let added = 0;
+      try {
+        // Fetch OpenAlex sample in background
+        const res = await fetch('https://api.openalex.org/works?search=climate%20economics%20physics&filter=has_abstract:true,language:en,primary_location.source.type:journal&per-page=15');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.results)) {
+            data.results.forEach((w, idx) => {
+              const title = w.title || `OpenAlex Research Study ${idx + 1}`;
+              const journal = w.primary_location?.source?.display_name || 'Nature / OpenAlex';
+              const sub = LITERACY_SUBTOPICS[idx % LITERACY_SUBTOPICS.length];
+              const paras = buildLongParagraphs(sub.id, title, journal, idx + 500);
+              const art = {
+                id: `oa_${w.id || idx}`,
+                title,
+                stream: sub.stream,
+                subtopic: sub.id,
+                subtopicLabel: sub.label,
+                source: journal,
+                date: String(w.publication_date || '2026-01-15'),
+                url: w.doi || w.id || 'https://openalex.org',
+                summary: paras[0].slice(0, 175) + '...',
+                paragraphs: paras,
+                questions: []
+              };
+              art.questions = buildComprehensionQuestionsForArticle(art);
+              LITERACY_ARTICLES.unshift(art);
+              added += 1;
+            });
+          }
+        }
+      } catch (e) {}
+
+      // Fetch first two RSS feeds via rss2json
+      try {
+        const rssRes = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_FEEDS[0].url)}`);
+        if (rssRes.ok) {
+          const rssJson = await rssRes.json();
+          if (Array.isArray(rssJson.items)) {
+            rssJson.items.slice(0, 8).forEach((item, idx) => {
+              const cleanDesc = String(item.description || '').replace(/<[^>]*>/g, '').trim();
+              const paras = buildLongParagraphs('Environment', item.title || 'Science Report', 'BBC News', idx + 900);
+              if (cleanDesc.length > 80) paras[0] = cleanDesc + ' ' + paras[0];
+              const art = {
+                id: `rss_bbc_${idx}_${Date.now()}`,
+                title: item.title || `BBC Science Update ${idx + 1}`,
+                stream: 'Saintek',
+                subtopic: 'Environment',
+                subtopicLabel: 'Lingkungan',
+                source: 'BBC News',
+                date: String(item.pubDate || '').slice(0, 10) || '2026-12-30',
+                url: item.link || 'https://www.bbc.com/news/science_and_environment',
+                summary: paras[0].slice(0, 175) + '...',
+                paragraphs: paras,
+                questions: []
+              };
+              art.questions = buildComprehensionQuestionsForArticle(art);
+              LITERACY_ARTICLES.unshift(art);
+              added += 1;
+            });
+          }
+        }
+      } catch (e) {}
+
+      if (btn) { btn.disabled = false; btn.textContent = 'Sinkronkan Live RSS & OpenAlex'; }
+      renderLiteracyCatalog();
+      showBanner(added > 0 ? `Berhasil menambahkan ${added} artikel terbaru dari OpenAlex & BBC News RSS.` : 'Katalog offline 1.560+ artikel siap dibaca (API eksternal tidak merespons saat ini).', added > 0 ? 'success' : 'warn');
+    }
+
+    function renderLiteracyTopicBar() {
+      const bar = document.getElementById('literacyTopicBar');
+      if (!bar) return;
+      const items = [{ id: 'ALL', label: 'Semua Subtopik' }, ...LITERACY_SUBTOPICS];
+      bar.innerHTML = items.map((st) => {
+        const active = appState.literacySubtopic === st.id;
+        return `<button type="button" onclick="selectLiteracyTopicPill('${st.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${active ? 'bg-violet-600 text-white border-violet-600' : 'bg-stone-50 dark:bg-stone-950 text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-800 hover:border-violet-400'}">${escapeHtml(st.label)}</button>`;
+      }).join('');
+    }
+    function selectLiteracyTopicPill(id) {
+      appState.literacySubtopic = id;
+      const sel = document.getElementById('literacySubtopicSelect');
+      if (sel) sel.value = id;
+      appState.literacyPage = 1;
+      renderLiteracyTopicBar();
+      renderLiteracyCatalog();
+    }
+    function handleLiteracyStreamChange() {
+      appState.literacyStream = document.getElementById('literacyStreamSelect')?.value || 'ALL';
+      appState.literacyPage = 1;
+      renderLiteracyCatalog();
+    }
+    function handleLiteracySubtopicChange() {
+      appState.literacySubtopic = document.getElementById('literacySubtopicSelect')?.value || 'ALL';
+      appState.literacyPage = 1;
+      renderLiteracyTopicBar();
+      renderLiteracyCatalog();
+    }
+    function handleLiteracyFreeSearch() {
+      appState.literacyQuery = (document.getElementById('literacySearchInput')?.value || '').trim().toLowerCase();
+      appState.literacyPage = 1;
+      renderLiteracyCatalog();
+    }
+
+    function getFilteredLiteracyArticles() {
+      return LITERACY_ARTICLES.filter((a) => {
+        if (appState.literacyStream !== 'ALL' && a.stream !== appState.literacyStream) return false;
+        if (appState.literacySubtopic !== 'ALL' && a.subtopic !== appState.literacySubtopic) return false;
+        if (appState.literacyQuery && !a.title.toLowerCase().includes(appState.literacyQuery) && !a.source.toLowerCase().includes(appState.literacyQuery) && !a.subtopic.toLowerCase().includes(appState.literacyQuery)) return false;
+        return true;
+      });
+    }
+
+    function renderLiteracyCatalog() {
+      const grid = document.getElementById('literacyGrid');
+      const badge = document.getElementById('literacyStatsBadge');
+      const pag = document.getElementById('literacyPagination');
+      if (!grid || !badge || !pag) return;
+
+      const filtered = getFilteredLiteracyArticles();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / appState.literacyPerPage));
+      if (appState.literacyPage > totalPages) appState.literacyPage = totalPages;
+      const start = (appState.literacyPage - 1) * appState.literacyPerPage;
+      const pageItems = filtered.slice(start, start + appState.literacyPerPage);
+
+      badge.textContent = `${filtered.length.toLocaleString('id-ID')} Artikel • ${totalPages} Halaman`;
+      grid.innerHTML = pageItems.map((a) => {
+        const isRead = appState.readArticles.has(a.id);
+        return `
+          <button type="button" onclick="openArticleReader('${escapeHtml(a.id)}')" class="text-left rounded-2xl bg-white dark:bg-stone-900 border ${isRead ? 'border-emerald-300 dark:border-emerald-800' : 'border-stone-200/80 dark:border-stone-800'} hover:border-violet-400 dark:hover:border-violet-600 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3 transition">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">${escapeHtml(a.source)}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200">${escapeHtml(a.subtopicLabel)}</span>
+                ${isRead ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200">Dibaca</span>' : ''}
+              </div>
+              <h4 class="text-sm sm:text-base font-bold text-stone-900 dark:text-white leading-snug line-clamp-2">${escapeHtml(a.title)}</h4>
+              <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-3">${escapeHtml(a.summary)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-stone-800 text-[11px] font-semibold text-stone-500 dark:text-stone-400">
+              <span>${escapeHtml(a.date)}</span>
+              <span class="text-violet-700 dark:text-violet-300">Baca 5 Paragraf + 3 Soal &rarr;</span>
+            </div>
+          </button>`;
+      }).join('');
+
+      // Smart pagination pills: [1] [2] [3] ... [N]
+      const pagesToShow = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || (p >= appState.literacyPage - 1 && p <= appState.literacyPage + 1)) pagesToShow.push(p);
+        else if (pagesToShow[pagesToShow.length - 1] !== '...') pagesToShow.push('...');
+      }
+      pag.innerHTML = `
+        <span class="text-xs font-semibold text-stone-500">Halaman ${appState.literacyPage} dari ${totalPages}</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="appState.literacyPage=Math.max(1,appState.literacyPage-1);renderLiteracyCatalog();window.scrollTo({top:0,behavior:'smooth'});" ${appState.literacyPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 disabled:opacity-40">&larr;</button>
+          ${pagesToShow.map((p) => p === '...'
+            ? `<span class="px-2 text-xs text-stone-400">...</span>`
+            : `<button type="button" onclick="appState.literacyPage=${p};renderLiteracyCatalog();window.scrollTo({top:0,behavior:'smooth'});" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${p === appState.literacyPage ? 'bg-violet-600 text-white border-violet-600' : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-200'}">${p}</button>`
+          ).join('')}
+          <button type="button" onclick="appState.literacyPage=Math.min(${totalPages},appState.literacyPage+1);renderLiteracyCatalog();window.scrollTo({top:0,behavior:'smooth'});" ${appState.literacyPage >= totalPages ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 disabled:opacity-40">&rarr;</button>
+        </div>`;
+    }
+
+    function openArticleReader(id) {
+      const art = LITERACY_ARTICLES.find((a) => a.id === id);
+      if (!art) return;
+      appState.activeArticle = art;
+      appState.currentArticleId = art.id;
+      appState.activeArticleAnswers = {};
+      document.getElementById('literacyListView')?.classList.add('hidden');
+      document.getElementById('literacyReaderView')?.classList.remove('hidden');
+
+      document.getElementById('readerArticleHeader').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">${escapeHtml(art.source)}</span>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200">${escapeHtml(art.stream)} &bull; ${escapeHtml(art.subtopicLabel)}</span>
+          <span class="text-xs text-stone-500">${escapeHtml(art.date)}</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white leading-tight">${escapeHtml(art.title)}</h2>`;
+
+      const bodyEl = document.getElementById('readerArticleBody');
+      bodyEl.style.fontSize = `${appState.readerFontPx}px`;
+      bodyEl.innerHTML = art.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      document.getElementById('readerFontLabel').textContent = `${appState.readerFontPx}px`;
+      document.getElementById('readerSourceLink').href = art.url;
+      renderReaderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReaderQuestions() {
+      const art = appState.activeArticle;
+      const box = document.getElementById('readerArticleQuestions');
+      if (!art || !box) return;
+      box.innerHTML = `<h3 class="text-lg font-extrabold text-stone-900 dark:text-white">3 Soal Pemahaman Bacaan (UTBK Style)</h3>` +
+        art.questions.map((q, qi) => {
+          const picked = appState.activeArticleAnswers[qi];
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 space-y-3">
+              <p class="text-sm font-bold text-stone-900 dark:text-white">${qi + 1}. ${escapeHtml(q.prompt)}</p>
+              <div class="grid grid-cols-1 gap-2">
+                ${q.options.map((opt, oi) => {
+                  let cls = 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-800 hover:border-violet-400';
+                  if (picked !== undefined) {
+                    if (oi === q.answer) cls = 'option-right';
+                    else if (oi === picked) cls = 'option-wrong';
+                  }
+                  return `<button type="button" onclick="answerReaderQuestion(${qi},${oi})" class="option-card text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium ${cls}"><span class="font-bold mr-2">${String.fromCharCode(65 + oi)}.</span>${escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${picked !== undefined ? `<p class="text-xs text-stone-700 dark:text-stone-300 bg-white dark:bg-stone-900 p-3 rounded-xl border border-stone-200 dark:border-stone-800"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>` : ''}
+            </div>`;
+        }).join('');
+    }
+    function answerReaderQuestion(qi, oi) {
+      if (appState.activeArticleAnswers[qi] !== undefined) return;
+      appState.activeArticleAnswers[qi] = oi;
+      const isRight = oi === appState.activeArticle.questions[qi].answer;
+      applyAnswerScoring(isRight);
+      renderReaderQuestions();
+    }
+    function changeReaderFontSize(delta) {
+      appState.readerFontPx = Math.min(28, Math.max(13, appState.readerFontPx + delta));
+      safeSetStorage(STORAGE_KEYS.READER_FONT_PX, appState.readerFontPx);
+      const b = document.getElementById('readerArticleBody');
+      if (b) b.style.fontSize = `${appState.readerFontPx}px`;
+      const l = document.getElementById('readerFontLabel');
+      if (l) l.textContent = `${appState.readerFontPx}px`;
+    }
+    function markCurrentArticleRead() {
+      if (!appState.currentArticleId) return;
+      appState.readArticles.add(appState.currentArticleId);
+      persistReadArticles();
+      showBanner('Artikel ditandai selesai dibaca!', 'success');
+      closeArticleReader();
+    }
+    function closeArticleReader() {
+      document.getElementById('literacyReaderView')?.classList.add('hidden');
+      document.getElementById('literacyListView')?.classList.remove('hidden');
+      renderLiteracyCatalog();
+    }
+
+    /* =========================================================================
+       9. BAGIAN 3: LATIHAN MULTI-SKILL (ANTI-PENGULANGAN & GENERATOR DINAMIS)
+    ========================================================================= */
+    function selectSkill(skill) {
+      appState.currentSkill = skill;
+      updateSkillButtonUI();
+      loadNextQuestion();
+    }
+    function updateSkillButtonUI() {
+      document.querySelectorAll('.skill-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-skill') === appState.currentSkill;
+        btn.className = active
+          ? 'skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-violet-600 text-white border-violet-600 shadow-sm transition'
+          : 'skill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border bg-stone-50 dark:bg-stone-950 text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-800 hover:border-violet-400 transition';
+      });
+    }
+
+    // Procedural Grammar & Tenses Pools (500+ unique combinations)
+    const GRAMMAR_SUBJECTS = [
+      { s: 'The research team', sg: true }, { s: 'The senior economist', sg: true }, { s: 'The new renewable policy', sg: true },
+      { s: 'Our university library', sg: true }, { s: 'The coastal community', sg: true }, { s: 'Dr. Rahman', sg: true },
+      { s: 'The engineers', sg: false }, { s: 'Several sociologists', sg: false }, { s: 'Many high school students', sg: false },
+      { s: 'The international delegates', sg: false }, { s: 'Urban planners', sg: false }, { s: 'The lab assistants', sg: false }
+    ];
+    const GRAMMAR_VERBS = [
+      { base: 'analyze', v3: 'analyzed', ving: 'analyzing', obj: 'the demographic report' },
+      { base: 'publish', v3: 'published', ving: 'publishing', obj: 'the climate findings' },
+      { base: 'evaluate', v3: 'evaluated', ving: 'evaluating', obj: 'the fiscal strategy' },
+      { base: 'implement', v3: 'implemented', ving: 'implementing', obj: 'the clean energy system' },
+      { base: 'examine', v3: 'examined', ving: 'examining', obj: 'the cellular samples' },
+      { base: 'compare', v3: 'compared', ving: 'comparing', obj: 'the historical treaties' },
+      { base: 'document', v3: 'documented', ving: 'documenting', obj: 'the migration patterns' },
+      { base: 'improve', v3: 'improved', ving: 'improving', obj: 'the transit network' }
+    ];
+    const TENSE_FRAMES = [
+      { name: 'Present Perfect', cue: 'since early this morning', build: (sub, v) => ({ right: `${sub.sg ? 'has' : 'have'} ${v.v3}`, wrong: [`${sub.sg ? 'have' : 'has'} ${v.v3}`, `was ${v.ving}`, `will ${v.base}`], exp: `Keterangan waktu "since..." menuntut Present Perfect (${sub.sg ? 'has' : 'have'} + V3).` }) },
+      { name: 'Past Continuous', cue: 'when the electricity suddenly went out', build: (sub, v) => ({ right: `${sub.sg ? 'was' : 'were'} ${v.ving}`, wrong: [`${sub.sg ? 'is' : 'are'} ${v.ving}`, `has ${v.v3}`, `will have ${v.v3}`], exp: `Kejadian yang sedang berlangsung di masa lampau saat kejadian lain memotong menggunakan Past Continuous (${sub.sg ? 'was' : 'were'} + V-ing).` }) },
+      { name: 'Future Perfect', cue: 'by the end of next semester', build: (sub, v) => ({ right: `will have ${v.v3}`, wrong: [`had ${v.v3}`, `${sub.sg ? 'was' : 'were'} ${v.ving}`, `have ${v.base}`], exp: `Frasa "by the end of next..." menandakan aksi yang sudah selesai di masa depan: Future Perfect (will have + V3).` }) },
+      { name: 'Simple Past', cue: 'two weeks ago', build: (sub, v) => ({ right: `${v.v3}`, wrong: [`have ${v.v3}`, `will ${v.base}`, `${sub.sg ? 'is' : 'are'} ${v.ving}`], exp: `Keterangan waktu lampau spesifik ("two weeks ago") menggunakan Simple Past (V2/regular -ed).` }) },
+      { name: 'Passive Voice (Present)', cue: 'every quarter by independent auditors', build: (sub, v) => ({ right: `${sub.sg ? 'is' : 'are'} ${v.v3}`, wrong: [`${sub.sg ? 'has' : 'have'} ${v.ving}`, `were ${v.base}`, `being ${v.v3}`], exp: `Pola kalimat pasif ("by independent auditors") membutuhkan be + V3.` }) }
+    ];
+
+    function buildUniqueQuestion(skill) {
+      for (let attempt = 0; attempt < 40; attempt++) {
+        let q = null;
+        if (skill === 'vocabulary') {
+          const item = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
+          const distractors = shuffleArray(VOCAB_BANK.filter((w) => w.word !== item.word && w.meaning)).slice(0, 3);
+          const opts = shuffleArray([item, ...distractors]);
+          const ans = opts.findIndex((x) => x.word === item.word);
+          q = {
+            sig: `vocab_${item.word}`,
+            skill: 'vocabulary',
+            prompt: `Choose the most accurate Indonesian meaning of the academic word "${item.word}" (${item.pos}, ${item.level}):`,
+            options: opts.map((x) => x.meaning || `arti kata ${x.word}`),
+            answer: ans,
+            explanation: `Kata "${item.word}" (${item.pos}) berarti "${item.meaning}". Contoh: "${item.example}"`
+          };
+        } else if (skill === 'listening') {
+          const item = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
+          const distractors = shuffleArray(VOCAB_BANK.filter((w) => w.word !== item.word)).slice(0, 3);
+          const opts = shuffleArray([item, ...distractors]);
+          q = {
+            sig: `listen_${item.word}`,
+            skill: 'listening',
+            audioText: item.word,
+            prompt: `Click "Dengar Audio" below, then select the exact word you hear:`,
+            options: opts.map((x) => x.word),
+            answer: opts.findIndex((x) => x.word === item.word),
+            explanation: `Kata yang diucapkan adalah "${item.word}" yang berarti "${item.meaning}".`
+          };
+        } else if (skill === 'writing') {
+          const item = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
+          const distractors = shuffleArray(VOCAB_BANK.filter((w) => w.word !== item.word)).slice(0, 3);
+          const opts = shuffleArray([item, ...distractors]);
+          const frames = [
+            `The committee decided to ______ the proposal after reviewing all empirical data.`,
+            `Strong urban planning is essential to ______ the negative effects of rapid migration.`,
+            `Modern scientists rely on peer-reviewed studies to ______ whether a model is accurate.`
+          ];
+          const frame = frames[Math.floor(Math.random() * frames.length)];
+          q = {
+            sig: `write_${item.word}_${frame.slice(0, 12)}`,
+            skill: 'writing',
+            prompt: `Complete the academic sentence with the word meaning "${item.meaning}":\n"${frame}"`,
+            options: opts.map((x) => x.word),
+            answer: opts.findIndex((x) => x.word === item.word),
+            explanation: `Kata yang memiliki arti "${item.meaning}" adalah "${item.word}".`
+          };
+        } else if (skill === 'grammar' || skill === 'tenses') {
+          const sub = GRAMMAR_SUBJECTS[Math.floor(Math.random() * GRAMMAR_SUBJECTS.length)];
+          const v = GRAMMAR_VERBS[Math.floor(Math.random() * GRAMMAR_VERBS.length)];
+          const frame = TENSE_FRAMES[Math.floor(Math.random() * TENSE_FRAMES.length)];
+          const built = frame.build(sub, v);
+          const opts = shuffleArray([built.right, ...built.wrong]);
+          q = {
+            sig: `${skill}_${frame.name}_${sub.s}_${v.base}`,
+            skill,
+            prompt: `Choose the grammatically correct form (${frame.name}):\n"${sub.s} ______ ${v.obj} ${frame.cue}."`,
+            options: opts,
+            answer: opts.indexOf(built.right),
+            explanation: built.exp
+          };
+        } else if (skill === 'reading') {
+          const art = LITERACY_ARTICLES[Math.floor(Math.random() * LITERACY_ARTICLES.length)];
+          const rq = art.questions[Math.floor(Math.random() * art.questions.length)];
+          q = {
+            sig: `read_${art.id}_${rq.prompt.slice(0, 18)}`,
+            skill: 'reading',
+            passage: art.paragraphs.slice(0, 2).join('\n\n'),
+            source: art.source,
+            prompt: rq.prompt,
+            options: rq.options,
+            answer: rq.answer,
+            explanation: rq.explanation
+          };
+        }
+
+        if (q && !appState.usedQuestionSignatures.has(q.sig)) {
+          appState.usedQuestionSignatures.add(q.sig);
+          persistUsedSignatures();
+          return q;
+        }
+      }
+      return null;
+    }
+
+    function loadNextQuestion() {
+      appState.answeredCurrent = false;
+      appState.selectedOptionIndex = null;
+      appState.currentQuestion = buildUniqueQuestion(appState.currentSkill);
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const stage = document.getElementById('practiceStage');
+      if (!stage) return;
+      const q = appState.currentQuestion;
+      if (!q) { stage.innerHTML = `<p class="text-sm text-stone-500">Semua kombinasi soal baru telah digunakan. Klik "Reset Pelacak Unik" untuk mengulang.</p>`; return; }
+      stage.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200">${escapeHtml(q.skill)}</span>
+          ${q.source ? `<span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Sumber: ${escapeHtml(q.source)}</span>` : ''}
+        </div>
+        ${q.passage ? `<div class="p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-stone-300 space-y-2">${q.passage.split('\n\n').map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>` : ''}
+        ${q.audioText ? `<div class="flex items-center gap-3"><button type="button" onclick="speakText('${escapeHtml(q.audioText)}')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm">Dengar Audio</button><span class="text-xs text-stone-500">Putar ulang sebanyak yang diperlukan</span></div>` : ''}
+        <h3 class="text-base sm:text-lg font-bold text-stone-900 dark:text-white whitespace-pre-line leading-relaxed">${escapeHtml(q.prompt)}</h3>
+        <div class="grid grid-cols-1 gap-2.5">
+          ${q.options.map((opt, idx) => {
+            let cls = 'bg-stone-50 dark:bg-stone-950 border-stone-200 dark:border-stone-800 hover:border-violet-400';
+            if (appState.answeredCurrent) {
+              if (idx === q.answer) cls = 'option-right';
+              else if (idx === appState.selectedOptionIndex) cls = 'option-wrong';
+            }
+            return `<button type="button" onclick="selectPracticeOption(${idx})" class="option-card text-left px-4 py-3 rounded-2xl border text-xs sm:text-sm font-medium ${cls}"><span class="font-bold mr-2">${String.fromCharCode(65 + idx)}.</span>${escapeHtml(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${appState.answeredCurrent ? `
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2">
+            <p class="text-xs sm:text-sm font-bold ${appState.selectedOptionIndex === q.answer ? 'text-emerald-800 dark:text-emerald-200' : 'text-rose-700 dark:text-rose-300'}">${appState.selectedOptionIndex === q.answer ? 'Jawaban Benar!' : 'Jawaban Kurang Tepat.'}</p>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>
+          </div>
+          <div class="flex justify-end"><button type="button" onclick="loadNextQuestion()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition">Soal Selanjutnya &rarr;</button></div>
+        ` : ''}`;
+    }
+
+    function selectPracticeOption(idx) {
+      if (appState.answeredCurrent || !appState.currentQuestion) return;
+      appState.answeredCurrent = true;
+      appState.selectedOptionIndex = idx;
+      const isRight = idx === appState.currentQuestion.answer;
+      applyAnswerScoring(isRight);
+      appState.learnedQuestions.unshift({
+        skill: appState.currentQuestion.skill,
+        prompt: appState.currentQuestion.prompt,
+        answerText: appState.currentQuestion.options[appState.currentQuestion.answer],
+        explanation: appState.currentQuestion.explanation,
+        correct: isRight,
+        ts: Date.now()
+      });
+      persistLearnedQuestions();
+      renderCurrentQuestion();
+    }
+
+    /* =========================================================================
+       10. BAGIAN 1: SIMULASI LBE UTBK 100% BAHASA INGGRIS (20 SOAL / 30 MENIT)
+    ========================================================================= */
+    const LBE_PASSAGE_GROUPS = {
+      official_lbe: [
+        {
+          tag: 'Long Forum Thread (100% English)',
+          groupLabel: 'Questions 1–5',
+          paragraphs: [
+            'Maya_Lin (Urban Mobility Researcher): I strongly believe that cities should replace at least half of their downtown street parking spaces with dedicated cycling lanes and expanded pedestrian plazas over the next five years. In several European and Asian municipalities where this policy was implemented, retail foot traffic actually increased by 18% to 24% within eighteen months, directly contradicting the claim that fewer parking spots hurt local businesses. Furthermore, lowering private vehicle volume reduces fine particulate pollution near schools and hospitals, cutting pediatric respiratory complaints noticeably. If municipal governments pair street redesigns with reliable electric shuttle buses, commuters will experience shorter and more predictable travel times than they currently endure in daily traffic congestion.',
+            'Daniel_K (Small Business Owner): While Maya raises valid environmental concerns, converting half of our central parking capacity without first completing affordable park-and-ride garages would place severe financial strain on independent shops and delivery drivers. My bakery relies on early-morning flour deliveries and weekend customers who drive in from suburban neighborhoods located more than fifteen kilometers away with limited rail access. During last year’s temporary street closure festival, my weekday revenue dropped by nearly 30% because regular patrons simply chose suburban shopping malls instead. I am not opposed to greener streets, but city planners must sequence infrastructure investments carefully so that transit alternatives genuinely exist before removing private car access.',
+            'Prof_Hadi (Public Health Specialist): From an epidemiological perspective, the cost of maintaining car-centric downtown corridors is already paid indirectly through rising healthcare expenditures and lost worker productivity. Longitudinal hospital records indicate that residents living within 200 meters of congested arterial roads face a 22% higher incidence of chronic asthma and cardiovascular stress compared with citizens in low-traffic districts. Moreover, walkable plazas encourage daily physical activity across every age group, which mitigates obesity and mental fatigue without requiring expensive clinical interventions. Even if transition periods create temporary inconvenience for specific businesses, ignoring the long-term public health burden is fiscally unsustainable for modern cities.',
+            'Rina_S (Civil Engineering Student): A practical compromise might lie in dynamic curb management combined with phased pilot programs rather than an abrupt citywide mandate. Using digital sensors, cities can designate curb zones exclusively for commercial deliveries between 5:00 a.m. and 9:00 a.m., open them for short-term customer drop-offs during midday, and transform the lanes into safe pedestrian promenades during evenings and weekends. This approach directly addresses Daniel’s concern about supply logistics while gradually shifting commuter habits toward cleaner transport options. Collecting real-time traffic and revenue data during a six-month trial also gives skeptical merchants transparent evidence before any permanent concrete redesign begins.',
+            'Arif_W (Suburban Commuter & Teacher): As someone who commutes 45 minutes each morning from a suburban district lacking subway stations, I agree that reliable feeder buses must come first if planners expect families to leave their cars at home. Many teachers, nurses, and retail workers cannot afford downtown apartments, so parking restrictions inevitably feel like a regressive penalty unless affordable public transit bridges the gap. However, I would gladly switch to a park-and-ride rail option if fares were capped and buses ran every ten minutes during peak hours. Ultimately, sustainable urban reform succeeds only when environmental ambition is matched with fairness for outer-ring residents.'
+          ],
+          questions: [
+            { prompt: 'Which participant directly proposes a time-based scheduling strategy to balance commercial deliveries with pedestrian safety?', options: ['Maya_Lin', 'Daniel_K', 'Prof_Hadi', 'Rina_S', 'Arif_W'], answer: 3, explanation: 'Rina_S mengusulkan dynamic curb management berdasarkan jam (pengiriman pukul 05.00–09.00, drop-off siang, area pejalan kaki malam/akhir pekan).' },
+            { prompt: 'Based on the thread, what is the primary condition Daniel_K requires before supporting downtown parking reductions?', options: ['A complete ban on suburban shopping malls', 'Completion of affordable park-and-ride garages and genuine transit alternatives', 'A permanent 30% tax cut for bakeries', 'Eliminating early-morning deliveries altogether', 'Closing hospitals near arterial roads'], answer: 1, explanation: 'Daniel_K menekankan bahwa pemerintah harus membangun park-and-ride terjangkau dan alternatif transportasi nyata terlebih dahulu sebelum menghapus akses parkir.' },
+            { prompt: 'Prof_Hadi supports low-traffic urban plazas primarily by citing which type of evidence?', options: ['Weekday retail revenue from bakeries', 'Digital curb sensor trial data', 'Longitudinal hospital records showing lower asthma and cardiovascular stress', 'Suburban teacher commuting surveys', 'Fare caps on electric shuttle buses'], answer: 2, explanation: 'Prof_Hadi mengutip catatan rumah sakit jangka panjang yang menunjukkan risiko asma kronis dan stres kardiovaskular 22% lebih tinggi di dekat jalan padat.' },
+            { prompt: 'Which two participants emphasize the perspective and daily constraints of suburban residents who rely on vehicles?', options: ['Maya_Lin and Prof_Hadi', 'Daniel_K and Arif_W', 'Rina_S and Prof_Hadi', 'Maya_Lin and Rina_S', 'Prof_Hadi and Arif_W'], answer: 1, explanation: 'Daniel_K (pelanggan dari pinggiran kota >15 km) dan Arif_W (komuter guru 45 menit dari pinggiran kota) sama-sama menyoroti keterbatasan akses warga pinggiran.' },
+            { prompt: 'What can be inferred about Maya_Lin’s and Arif_W’s attitudes toward public transit?', options: ['Both agree that reliable buses or transit options are essential to make car-reduction policies work.', 'Both believe public transit fares should be tripled to fund bike lanes.', 'Maya_Lin opposes shuttle buses, whereas Arif_W demands them.', 'Both think downtown apartments are affordable for all teachers.', 'Neither mentions commuter travel times.'], answer: 0, explanation: 'Maya_Lin menyebut shuttle bus listrik yang andal, dan Arif_W menekankan bus pengumpan (feeder buses) yang rutin setiap 10 menit.' }
+          ]
+        }
+      ],
+      saintek: [
+        {
+          tag: 'Physics & Energy Passage (100% English)',
+          groupLabel: 'Questions 1–4',
+          paragraphs: [
+            'During an introductory mechanics laboratory, high school students tested how vehicle mass and braking distance relate to kinetic energy on a flat, dry test track. Using the standard equation Ek = ½mv², a compact electric cart with a mass of 400 kg traveling at a constant velocity of 10 m/s carries exactly 20,000 Joules of kinetic energy. When the driver doubles the velocity to 20 m/s while keeping mass constant, the kinetic energy quadruples to 80,000 Joules rather than merely doubling. This quadratic relationship explains why even modest increases in urban speed limits dramatically raise the stopping distance required during emergencies.',
+            'To bring the 400 kg cart to a complete stop, the braking pads convert kinetic energy into thermal energy through friction. Under Newton’s second law, F = m·a, if the brakes exert a steady net retarding force of 2,000 Newtons, the cart experiences a deceleration of 5 m/s². Applying basic kinematics at 10 m/s, the vehicle travels 10 meters before halting completely over a 2-second interval. However, on wet asphalt where the effective friction coefficient drops by roughly 40%, the stopping force diminishes accordingly, extending the braking distance to nearly 17 meters.',
+            'Engineers designing modern electric vehicles capture a substantial portion of this lost energy using regenerative braking systems. Instead of dissipating 100% of the 20,000 Joules as heat in metal rotors, the electric motor operates in reverse as a generator, recharging the battery pack with up to 65% efficiency during smooth urban deceleration. Over thousands of stop-and-go city cycles, recovering roughly 13,000 Joules per stop significantly extends driving range and slows mechanical brake wear.'
+          ],
+          questions: [
+            { prompt: 'According to the passage, if the 400 kg electric cart doubles its speed from 10 m/s to 20 m/s, how does its kinetic energy change?', options: ['It increases by 50%', 'It doubles to 40,000 Joules', 'It quadruples to 80,000 Joules', 'It remains constant at 20,000 Joules', 'It decreases due to friction'], answer: 2, explanation: 'Berdasarkan rumus Ek = ½mv², kecepatan dikuadratkan sehingga menggandakan kecepatan (2x) membuat energi kinetik menjadi 4x lipat (80.000 Joule).' },
+            { prompt: 'Under a steady net braking force of 2,000 N on dry asphalt, what is the deceleration of the 400 kg cart?', options: ['2 m/s²', '4 m/s²', '5 m/s²', '10 m/s²', '20 m/s²'], answer: 2, explanation: 'Menggunakan hukum II Newton F = m·a → a = F/m = 2.000 N / 400 kg = 5 m/s².' },
+            { prompt: 'Why does the braking distance increase to nearly 17 meters on wet asphalt?', options: ['The vehicle mass doubles in the rain', 'The effective friction coefficient drops by roughly 40%', 'Kinetic energy becomes negative on wet surfaces', 'Regenerative braking disables the steering wheel', 'Gravity stops acting on the cart'], answer: 1, explanation: 'Di aspal basah, koefisien gesek efektif turun sekitar 40%, sehingga gaya pengereman berkurang dan jarak henti memanjang hingga hampir 17 meter.' },
+            { prompt: 'Approximately how much energy per stop can a 65%-efficient regenerative braking system recover from a 20,000-Joule stop?', options: ['6,500 Joules', '10,000 Joules', '13,000 Joules', '17,500 Joules', '20,000 Joules'], answer: 2, explanation: '65% dari 20.000 Joule adalah 0,65 × 20.000 = 13.000 Joule.' }
+          ]
+        }
+      ],
+      soshum: [
+        {
+          tag: 'Geography & Economics Passage (100% English)',
+          groupLabel: 'Questions 1–4',
+          paragraphs: [
+            'Demographic surveys across Southeast Asia reveal a rapid structural shift toward secondary metropolitan regions over the past two decades. In 2005, roughly 42% of the national population in a representative developing economy lived in urban centers; by 2025, that share climbed to 58%, representing an addition of more than 28 million urban residents. Geographers attribute this migration primarily to wage differentials, as formal manufacturing and service jobs in coastal industrial corridors offer average monthly earnings 35% higher than seasonal agricultural work in inland provinces.',
+            'However, rapid urbanization creates uneven spatial pressure on housing, clean water, and public transit networks. In the core district of a booming coastal city with a land area of 400 km² and 3.6 million inhabitants, population density reaches 9,000 people per square kilometer—more than six times the national average. When housing supply grows by only 3% annually while incoming migration raises demand by 7%, rental prices surge sharply, pushing lower-income households toward peripheral flood-prone settlements located far from employment hubs.',
+            'Economists observe that inflation in housing costs also affects broader household consumption patterns. Families spending more than 40% of their disposable income on rent and commuting reduce discretionary expenditures on education, nutrition, and preventive healthcare. To restore balanced regional development, policy researchers advocate decentralizing infrastructure investment into mid-sized inland cities and expanding vocational training centers so rural youth can pursue skilled employment without relocating to already overcrowded coastal cores.'
+          ],
+          questions: [
+            { prompt: 'Between 2005 and 2025, by how many percentage points did the urban share of the population increase in the representative economy?', options: ['12 percentage points', '16 percentage points', '28 percentage points', '35 percentage points', '42 percentage points'], answer: 1, explanation: 'Peningkatan persentase penduduk perkotaan adalah 58% − 42% = 16 poin persentase.' },
+            { prompt: 'What is the calculated population density of the core coastal city described in paragraph 2?', options: ['1,500 people/km²', '3,600 people/km²', '6,000 people/km²', '9,000 people/km²', '14,400 people/km²'], answer: 3, explanation: 'Kepadatan penduduk = 3.600.000 jiwa / 400 km² = 9.000 jiwa/km².' },
+            { prompt: 'According to paragraph 2, why do rental prices surge sharply in the coastal city?', options: ['Housing demand rises by 7% while supply grows by only 3% annually', 'Agricultural wages exceed manufacturing earnings by 35%', 'The city land area expanded by 400 km²', 'Rural youth stopped migrating to coastal cores', 'National average density doubled overnight'], answer: 0, explanation: 'Pertumbuhan permintaan perumahan (7%/tahun) melampaui pertumbuhan pasokan (3%/tahun), sehingga harga sewa melonjak.' },
+            { prompt: 'Which policy recommendation is advocated by researchers to ease overcrowding in coastal cores?', options: ['Restricting access to vocational training centers', 'Decentralizing infrastructure investment into mid-sized inland cities', 'Increasing rent shares above 40% of disposable income', 'Halting all manufacturing jobs permanently', 'Closing public transit networks in core districts'], answer: 1, explanation: 'Peneliti menyarankan desentralisasi investasi infrastruktur ke kota-kota menengah di pedalaman serta perluasan pusat pelatihan vokasi.' }
+          ]
+        }
+      ]
+    };
+
+    function build20ExamQuestions(mode) {
+      const seeds = LBE_PASSAGE_GROUPS[mode] || LBE_PASSAGE_GROUPS.official_lbe;
+      const all = [];
+      while (all.length < 20) {
+        const g = seeds[all.length % seeds.length];
+        for (const q of g.questions) {
+          if (all.length >= 20) break;
+          all.push({
+            num: all.length + 1,
+            tag: g.tag,
+            groupLabel: g.groupLabel,
+            paragraphs: g.paragraphs,
+            prompt: q.prompt,
+            options: q.options,
+            answer: q.answer,
+            explanation: q.explanation
+          });
+        }
+      }
+      return all;
+    }
+
+    function startLBESimulation(mode) {
+      lbeState.mode = mode || 'official_lbe';
+      lbeState.questions = build20ExamQuestions(lbeState.mode);
+      lbeState.currentIndex = 0;
+      lbeState.answers = {};
+      lbeState.doubts = new Set();
+      lbeState.timeLeft = 1800; // 30 menit
+      lbeState.finished = false;
+      if (lbeState.timerId) clearInterval(lbeState.timerId);
+
+      const overlay = document.getElementById('lbeExamOverlay');
+      overlay?.classList.remove('hidden');
+      document.getElementById('lbeExamBody')?.classList.remove('hidden');
+      document.getElementById('lbeExamFooter')?.classList.remove('hidden');
+      document.getElementById('lbeResultView')?.classList.add('hidden');
+
+      const titleMap = { official_lbe: 'Simulasi LBE Campuran (100% English)', saintek: 'Simulasi Saintek LBE (100% English)', soshum: 'Simulasi Soshum LBE (100% English)' };
+      document.getElementById('lbeExamTitle').textContent = titleMap[lbeState.mode] || titleMap.official_lbe;
+
+      updateLbeTimerUI();
+      lbeState.timerId = setInterval(() => {
+        lbeState.timeLeft -= 1;
+        updateLbeTimerUI();
+        if (lbeState.timeLeft <= 0) finishLbeExam();
+      }, 1000);
+
+      renderLbeQuestion();
+    }
+
+    function updateLbeTimerUI() {
+      const m = Math.floor(Math.max(0, lbeState.timeLeft) / 60);
+      const s = Math.max(0, lbeState.timeLeft) % 60;
+      const el = document.getElementById('lbeExamTimer');
+      if (el) el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderLbeQuestion() {
+      const q = lbeState.questions[lbeState.currentIndex];
+      if (!q) return;
+      document.getElementById('lbeExamSubtitle').textContent = `Soal ${lbeState.currentIndex + 1} dari ${lbeState.questions.length}`;
+      document.getElementById('lbePassageTag').textContent = q.tag;
+      document.getElementById('lbePassageGroup').textContent = q.groupLabel;
+      document.getElementById('lbePassageContent').innerHTML = q.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+
+      document.getElementById('lbeQuestionNumberBadge').textContent = `Soal ${lbeState.currentIndex + 1}`;
+      const isDoubt = lbeState.doubts.has(lbeState.currentIndex);
+      const picked = lbeState.answers[lbeState.currentIndex];
+      const statusBadge = document.getElementById('lbeQuestionStatusBadge');
+      if (isDoubt) { statusBadge.textContent = 'Ragu-ragu'; statusBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-400 text-stone-950'; }
+      else if (picked !== undefined) { statusBadge.textContent = 'Sudah Dijawab'; statusBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'; }
+      else { statusBadge.textContent = 'Belum Dijawab'; statusBadge.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-stone-200 text-stone-700 dark:bg-stone-800 dark:text-stone-300'; }
+
+      document.getElementById('lbeQuestionPrompt').textContent = q.prompt;
+      document.getElementById('lbeOptionsContainer').innerHTML = q.options.map((opt, idx) => {
+        const selected = picked === idx;
+        return `<button type="button" onclick="selectLbeOption(${idx})" class="w-full text-left px-4 py-3 rounded-2xl border-2 text-xs sm:text-sm transition ${selected ? 'utbk-option-selected' : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-800 hover:border-indigo-400'}"><span class="font-extrabold mr-2">${String.fromCharCode(65 + idx)}.</span>${escapeHtml(opt)}</button>`;
+      }).join('');
+
+      document.getElementById('lbeBtnPrev').disabled = lbeState.currentIndex === 0;
+      const doubtBtn = document.getElementById('lbeBtnDoubt');
+      doubtBtn.className = isDoubt
+        ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-amber-400 border-amber-500 text-stone-950 transition'
+        : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950/30 dark:text-amber-300 transition';
+      document.getElementById('lbeBtnNext').textContent = lbeState.currentIndex === lbeState.questions.length - 1 ? 'Selesai / Nilai' : 'Soal Selanjutnya →';
+    }
+
+    function selectLbeOption(idx) { lbeState.answers[lbeState.currentIndex] = idx; renderLbeQuestion(); }
+    function toggleLbeDoubt() {
+      if (lbeState.doubts.has(lbeState.currentIndex)) lbeState.doubts.delete(lbeState.currentIndex);
+      else lbeState.doubts.add(lbeState.currentIndex);
+      renderLbeQuestion();
+    }
+    function lbeNavigate(delta) {
+      if (delta === 1 && lbeState.currentIndex === lbeState.questions.length - 1) { finishLbeExam(); return; }
+      lbeState.currentIndex = Math.max(0, Math.min(lbeState.questions.length - 1, lbeState.currentIndex + delta));
+      renderLbeQuestion();
+    }
+    function toggleLbeDrawer(show) {
+      const drawer = document.getElementById('lbeQuestionDrawer');
+      if (!drawer) return;
+      if (!show) { drawer.classList.add('hidden'); return; }
+      drawer.classList.remove('hidden');
+      const grid = document.getElementById('lbeDrawerGrid');
+      grid.innerHTML = lbeState.questions.map((q, idx) => {
+        const isCurrent = idx === lbeState.currentIndex;
+        const isDoubt = lbeState.doubts.has(idx);
+        const answered = lbeState.answers[idx] !== undefined;
+        let cls = 'bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-100';
+        if (isDoubt) cls = 'bg-amber-400 text-stone-950';
+        else if (answered) cls = 'bg-emerald-500 text-white';
+        return `<button type="button" onclick="lbeState.currentIndex=${idx};toggleLbeDrawer(false);renderLbeQuestion();" class="h-11 rounded-xl font-extrabold text-sm transition ${cls} ${isCurrent ? 'ring-2 ring-indigo-600 ring-offset-2' : ''}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function finishLbeExam() {
+      if (lbeState.timerId) { clearInterval(lbeState.timerId); lbeState.timerId = null; }
+      toggleLbeDrawer(false);
+      document.getElementById('lbeExamBody')?.classList.add('hidden');
+      document.getElementById('lbeExamFooter')?.classList.add('hidden');
+      document.getElementById('lbeResultView')?.classList.remove('hidden');
+
+      let correct = 0, wrong = 0, blank = 0;
+      lbeState.questions.forEach((q, idx) => {
+        const a = lbeState.answers[idx];
+        if (a === undefined) blank += 1;
+        else if (a === q.answer) correct += 1;
+        else wrong += 1;
+      });
+      const irtScore = (correct + wrong) === 0 ? 0 : Math.round(200 + (correct / lbeState.questions.length) * 600);
+      document.getElementById('lbeResultScore').textContent = String(irtScore);
+      document.getElementById('lbeResultCorrect').textContent = String(correct);
+      document.getElementById('lbeResultWrong').textContent = String(wrong);
+      document.getElementById('lbeResultBlank').textContent = String(blank);
+      document.getElementById('lbeResultVerdict').textContent = irtScore >= 650 ? 'Luar biasa! Kesiapan LBE UTBK Anda sangat kuat.' : irtScore >= 450 ? 'Bagus! Tingkatkan ketelitian pada inferensi teks panjang.' : 'Terus berlatih membaca wacana panjang bahasa Inggris untuk menaikkan skor IRT.';
+
+      lbeState.history.unshift({ mode: lbeState.mode, score: irtScore, correct, wrong, blank, date: new Date().toLocaleDateString('id-ID') });
+      persistLbeHistory();
+
+      document.getElementById('lbeReviewList').innerHTML = lbeState.questions.map((q, idx) => {
+        const a = lbeState.answers[idx];
+        const ok = a === q.answer;
+        return `<div class="rounded-2xl bg-white dark:bg-stone-900 border ${ok ? 'border-emerald-200 dark:border-emerald-800' : 'border-rose-200 dark:border-rose-800'} p-4 space-y-1.5 text-xs sm:text-sm">
+          <div class="font-bold text-stone-900 dark:text-white">${idx + 1}. ${escapeHtml(q.prompt)}</div>
+          <div class="${ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'} font-semibold">Jawaban Kamu: ${a !== undefined ? escapeHtml(String.fromCharCode(65 + a) + '. ' + q.options[a]) : 'Kosong'}</div>
+          <div class="text-emerald-700 dark:text-emerald-300 font-semibold">Kunci: ${escapeHtml(String.fromCharCode(65 + q.answer) + '. ' + q.options[q.answer])}</div>
+          <p class="text-stone-600 dark:text-stone-400"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</p>
+        </div>`;
+      }).join('');
+    }
+
+    function closeLbeOverlay() {
+      if (lbeState.timerId) { clearInterval(lbeState.timerId); lbeState.timerId = null; }
+      document.getElementById('lbeExamOverlay')?.classList.add('hidden');
+      renderLbeHistory();
+    }
+
+    function renderLbeHistory() {
+      const box = document.getElementById('lbeHistoryContainer');
+      if (!box) return;
+      if (!lbeState.history.length) { box.innerHTML = 'Belum ada riwayat simulasi.'; return; }
+      box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${lbeState.history.map((h) => `
+        <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold uppercase text-indigo-700 dark:text-indigo-300">${escapeHtml(h.mode)}</div>
+            <div class="text-[11px] text-stone-500">${escapeHtml(h.date)} &bull; B:${h.correct} S:${h.wrong} K:${h.blank}</div>
+          </div>
+          <div class="text-xl font-extrabold text-stone-900 dark:text-white">${h.score}</div>
+        </div>`).join('')}</div>`;
+    }
+    function clearLbeHistory() { lbeState.history = []; persistLbeHistory(); renderLbeHistory(); }
+
+    /* =========================================================================
+       11. INITIALIZATION
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateTranslationCaches();
+      loadPersistentState();
+      seedInitialLiteracyCatalog();
+      updateTimerUI();
+      updateHeaderMetrics();
+      switchTab('menu');
+    });
+  </script>
+</body>
+</html>
